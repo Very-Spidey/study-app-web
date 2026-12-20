@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-t="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b6b62">
+<title>مذاكرتي</title>
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#101c1b;--mut:#4b5d59;--line:#cfd9d5;--acc:#0b6b62;--accink:#fff;--accbg:#d9f0ec;--ok:#14532d;--okbg:#d5f5df;--bad:#9f1d12;--badbg:#fde0dc;--warn:#7a4e00;--warnbg:#fff0c9;--fs:1}
+:root[data-t=dark]{--bg:#0d1514;--card:#16201f;--ink:#e9f2ef;--mut:#a7bab5;--line:#2c3c39;--acc:#37d0bd;--accink:#04201c;--accbg:#12332f;--ok:#7ee2a0;--okbg:#10361f;--bad:#ff9f94;--badbg:#431511;--warn:#ffd37a;--warnbg:#3b2a05}
+@media(prefers-color-scheme:dark){:root[data-t=auto]{--bg:#0d1514;--card:#16201f;--ink:#e9f2ef;--mut:#a7bab5;--line:#2c3c39;--acc:#37d0bd;--accink:#04201c;--accbg:#12332f;--ok:#7ee2a0;--okbg:#10361f;--bad:#ff9f94;--badbg:#431511;--warn:#ffd37a;--warnbg:#3b2a05}}
+*{box-sizing:border-box}
+html{font-size:calc(18px*var(--fs))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic","Noto Naskh Arabic","Segoe UI",Roboto,system-ui,sans-serif;line-height:1.75;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;margin:4px 0 10px}
+textarea{min-height:170px;line-height:1.7}
+label{display:block;font-size:.88rem;color:var(--mut)}
+label.chk{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:1rem;margin:6px 0}
+label.chk input{width:24px;height:24px;min-height:0;margin:0}
+h1{font-size:1.35rem;margin:8px 0 10px}
+h2{font-size:1.05rem;margin:18px 0 8px}
+main{max-width:640px;margin:0 auto;padding:12px 14px 96px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:700;width:100%;text-align:center}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.btn.dng{border-color:var(--bad);color:var(--bad)}
+.btn.sm{min-height:42px;width:auto;padding:6px 14px;font-size:.9rem}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.ibtn{flex:none;width:46px;height:46px;border-radius:12px;border:0;background:none;display:grid;place-items:center;color:var(--mut)}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1;min-width:0;display:flex;flex-direction:column}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.mut{color:var(--mut);font-size:.85rem}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.chip{flex:none;padding:6px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:.92rem;min-height:42px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--accink);font-weight:700}
+.big{font-size:2.5rem;font-weight:800;line-height:1.15}
+.cdot{flex:none;width:14px;height:14px;border-radius:50%;display:inline-block}
+.ret{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--accbg)}
+.ret b{font-size:1.6rem}
+.ret.lo{background:var(--badbg);color:var(--bad)}.ret.mid{background:var(--warnbg);color:var(--warn)}.ret.hi{background:var(--okbg);color:var(--ok)}
+.ret span{font-size:.88rem;line-height:1.5;color:var(--ink)}
+.warn{background:var(--warnbg);border-color:transparent;color:var(--ink)}
+.lrow{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+.lmain{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 14px;background:none;border:0;text-align:start;min-height:60px}
+.lmain .sp b{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;font-size:.72rem;padding:0 8px;border-radius:99px;background:var(--accbg);color:var(--acc);margin-inline-end:6px}
+.tag.g{background:var(--warnbg);color:var(--warn)}
+.top{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.top h1{margin:0;flex:1;font-size:1.2rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 8px;margin-top:8px;font-size:.84rem}
+.grid3 div{background:var(--bg);border-radius:10px;padding:6px 8px;line-height:1.45}
+.grid3 b{display:block;font-size:1.02rem}
+.spark{color:var(--acc);display:block}
+details{margin-top:8px}summary{padding:8px 0;font-weight:700;min-height:44px;cursor:pointer}
+pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:10px;font-size:.82rem;line-height:1.7;margin:6px 0;direction:rtl;text-align:right}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;padding:8px 0 6px;background:none;border:0;color:var(--mut);font-size:.72rem;display:flex;flex-direction:column;align-items:center;gap:0;min-height:58px}
+nav button.on{color:var(--acc);font-weight:800}
+#quiz{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column}
+#quiz[hidden]{display:none}
+.qtop{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line);background:var(--card)}
+.dots{flex:1;display:flex;gap:6px;justify-content:center}
+.dotb{flex:1;max-width:52px;height:34px;display:flex;align-items:center;background:none;border:0;padding:0}
+.dot{display:block;width:100%;height:9px;border-radius:5px;background:var(--line)}
+.dot.ok{background:#22a35a}.dot.bad{background:#d93a2b}
+.dot.cur{outline:3px solid var(--acc);outline-offset:2px}
+.qbody{flex:1;overflow:auto;padding:14px}
+.qmeta{font-size:.78rem;color:var(--mut);margin-bottom:4px}
+.qlab{font-size:.88rem;color:var(--acc);font-weight:700;margin-bottom:4px}
+.qtxt{font-size:1.32rem;font-weight:700;line-height:1.95;margin-bottom:14px;word-break:break-word}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:10px;min-height:58px;font-size:1.08rem;line-height:1.7}
+.opt .L{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-weight:800;font-family:system-ui,sans-serif;direction:ltr}
+.opt .t{flex:1;min-width:0;word-break:break-word}
+.opt.ok{border-color:#22a35a;background:var(--okbg)}
+.opt.bad{border-color:#d93a2b;background:var(--badbg)}
+.opt.dim{opacity:.6}
+.ansbox{padding:14px;border-radius:14px;background:var(--accbg);font-size:1.15rem;font-weight:700;margin-bottom:10px;line-height:1.8}
+.fb{border-radius:14px;padding:12px 14px;margin-top:4px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
+.fbh{font-weight:800;font-size:1.1rem}
+.fb .why{color:var(--ink);margin-top:4px;font-size:.95rem;line-height:1.6}
+.qbot{padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.abcd{display:flex;gap:10px;direction:ltr}
+.abcd button{flex:1;min-height:64px;font-size:1.5rem;font-weight:800;border-radius:14px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font-family:system-ui,sans-serif}
+.tf2{display:flex;gap:10px}
+.tf2 button{flex:1;min-height:64px;font-size:1.25rem;font-weight:800;border-radius:14px;border:2px solid var(--acc);background:var(--card);color:var(--acc)}
+.nav3{display:flex;gap:8px}
+.nav3 .btn{min-height:54px;padding:6px 8px;width:auto;flex:1;white-space:nowrap}
+.nav3 .btn.w2{flex:2}
+.bigstat{font-size:3rem;font-weight:800;text-align:center;margin:10px 0 0}
+#modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+#modal[hidden]{display:none}
+.sheet{background:var(--card);width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:90dvh;overflow:auto}
+.sheet h2{margin-top:0}
+.sheet .btn{margin-bottom:8px}
+.cols{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+.col{width:42px;height:42px;border-radius:50%;border:3px solid transparent}
+.col.on{border-color:var(--ink)}
+#toast{position:fixed;top:14px;left:16px;right:16px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:60;text-align:center;font-size:.95rem}
+#toast[hidden]{display:none}
+.bar{height:8px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="quiz" hidden></div>
+<div id="modal" hidden></div>
+<div id="toast" hidden></div>
+<noscript>يلزم تفعيل جافاسكربت.</noscript>
+<script>
+'use strict';
+/* ====================== CORE (pure logic) ====================== */
+const DAY=864e5,AR='٠١٢٣٤٥٦٧٨٩';
+const nA=x=>String(x).replace(/\d/g,d=>AR[+d]);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const dayOf=ts=>{const d=new Date(ts);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY)};
+const today=()=>dayOf(Date.now());
+const parseDay=s=>{if(!s)return null;const p=s.split('-').map(Number);return Math.round(Date.UTC(p[0],p[1]-1,p[2])/DAY)};
+const fmtDay=i=>new Date(i*DAY).toLocaleDateString('ar-EG',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
+const dirOf=t=>/[\u0590-\u08FF]/.test(t||'')?'rtl':'ltr';
+const norm=s=>String(s==null?'':s).replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toLowerCase().replace(/\s+/g,' ').trim();
+const hash=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return h};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cut=(s,n=40)=>s.length>n?s.slice(0,n)+'…':s;
+const dayWord=n=>n===1?'يوم':n===2?'يومان':n<=10?'أيام':'يومًا';
+function rel(d){if(d==null)return '—';const k=d-today();if(k===0)return 'اليوم';if(k===1)return 'غدًا';if(k===-1)return 'أمس';if(k===2)return 'بعد يومين';if(k>2&&k<=10)return 'بعد '+nA(k)+' أيام';if(k>10)return 'بعد '+nA(k)+' يومًا';if(k===-2)return 'قبل يومين';if(k<-2&&k>=-10)return 'قبل '+nA(-k)+' أيام';return 'قبل '+nA(-k)+' يومًا'}
+
+let DB=null,IX=null;
+const blank=()=>({v:1,courses:[],chapters:[],topics:[],items:[],attempts:[],sessions:[],seq:0,settings:{ret:0.9,batch:5,newPerDay:10,interleave:true,theme:'auto',font:1,lastExport:0,lastBackup:0}});
+function ix(){if(IX)return IX;IX={course:{},chapter:{},topic:{},item:{},chRank:{},tpRank:{}};DB.courses.forEach(x=>IX.course[x.id]=x);DB.chapters.forEach((x,i)=>{IX.chapter[x.id]=x;IX.chRank[x.id]=i});DB.topics.forEach((x,i)=>{IX.topic[x.id]=x;IX.tpRank[x.id]=i});DB.items.forEach(x=>IX.item[x.id]=x);return IX}
+
+/* ---- FSRS-5 ---- */
+const W=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
+const F=19/81,DEC=-0.5;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const retr=(t,s)=>Math.pow(1+F*t/s,DEC);
+const d0=g=>clamp(W[4]-Math.exp(W[5]*(g-1))+1,1,10);
+const s0=g=>Math.max(W[g-1],0.1);
+const nextD=(d,g)=>{const d1=d+(-W[6]*(g-3))*(10-d)/9;return clamp(W[7]*d0(4)+(1-W[7])*d1,1,10)};
+const nextSRec=(d,s,r,g)=>s*(1+Math.exp(W[8])*(11-d)*Math.pow(s,-W[9])*(Math.exp(W[10]*(1-r))-1)*(g===2?W[15]:1)*(g===4?W[16]:1));
+const nextSFail=(d,s,r)=>Math.min(s,W[11]*Math.pow(d,-W[12])*(Math.pow(s+1,W[13])-1)*Math.exp(W[14]*(1-r)));
+const nextSShort=(s,g)=>{const x=s*Math.exp(W[17]*(g-3+W[18]));return g>=3?Math.max(x,s):x};
+const intervalFor=(s,r)=>Math.max(1,Math.min(365,Math.round(s/F*(Math.pow(r,1/DEC)-1))));
+
+/* due date pulled forward so nothing falls after the exam; spread over the last days */
+function compress(raw,it){
+  const c=ix().course[it.courseId];if(!c||!c.exam)return raw;
+  const ex=parseDay(c.exam),t=today(),eve=ex-1;
+  if(ex<=t||eve<t+1||raw<=eve)return raw;
+  const start=Math.max(t+1,eve-4);
+  return start+hash(it.id)%(eve-start+1);
+}
+function review(it,g,count){
+  const now=Date.now(),t0=today();let st=it.st;
+  if(!st){st={d:d0(g),s:s0(g),reps:0,lapses:0,last:now,firstDay:t0,due:t0,raw:t0,res:null}}
+  else{
+    const same=dayOf(st.last)===t0,el=Math.max((now-st.last)/DAY,0.01),r=retr(el,st.s);
+    if(same){st.s=nextSShort(st.s,g);st.d=nextD(st.d,g)}
+    else{const nd=nextD(st.d,g);st.s=g===1?nextSFail(st.d,st.s,r):nextSRec(st.d,st.s,r,g);st.d=nd}
+    st.s=Math.max(0.1,st.s);
+  }
+  if(count){st.reps++;if(g===1)st.lapses++}
+  st.last=now;st.res=g===1?'bad':'ok';
+  if(g===1){st.raw=t0;st.due=t0}
+  else{st.raw=t0+intervalFor(st.s,DB.settings.ret);st.due=compress(st.raw,it)}
+  it.st=st;
+}
+function rescheduleCourse(cid){const t=today();DB.items.forEach(i=>{if(i.courseId===cid&&i.st&&i.st.due>t){i.st.due=compress(i.st.raw||i.st.due,i)}})}
+
+/* ---- metrics ---- */
+const isNew=i=>!i.st;
+const dueNow=i=>i.st&&i.st.due<=today();
+const isWeak=i=>!!(i.st&&(i.st.res==='bad'||(i.st.reps>=2&&i.st.lapses/i.st.reps>=0.34)));
+function recall(it,day){if(!it.st)return 0;const t=Math.max(0,day-dayOf(it.st.last));return t===0?1:retr(t,it.st.s)}
+function examRetention(cid){const c=ix().course[cid];if(!c||!c.exam)return null;const ex=parseDay(c.exam);if(ex<today())return null;const its=DB.items.filter(i=>i.courseId===cid);if(!its.length)return null;return its.reduce((a,i)=>a+recall(i,ex),0)/its.length}
+const newToday=()=>{const t=today();return DB.items.filter(i=>i.st&&i.st.firstDay===t).length};
+const scopeItems=sc=>DB.items.filter(i=>(!sc.topic||i.topicId===sc.topic)&&(!sc.chapter||i.chapterId===sc.chapter)&&(!sc.course||i.courseId===sc.course));
+function mets(its){
+  const seen=its.filter(i=>i.st);let reps=0,laps=0,last=0,nxt=null;
+  for(const i of seen){reps+=i.st.reps;laps+=i.st.lapses;last=Math.max(last,i.st.last);if(nxt===null||i.st.due<nxt)nxt=i.st.due}
+  const t=today();
+  return{total:its.length,seen:seen.length,acc:reps?(reps-laps)/reps:null,ret:seen.length?seen.reduce((a,i)=>a+recall(i,t),0)/seen.length:null,last:last?dayOf(last):null,nxt}
+}
+const ansText=x=>x.type==='mcq'?x.opts[x.ans]:x.type==='tf'?(x.ans?'صح':'خطأ'):x.ans;
+
+/* ---- sessions ---- */
+function interleave(arr){
+  const pool=shuffle(arr.slice()),out=[];
+  while(pool.length){const p=out[out.length-1];let k=p?pool.findIndex(x=>x.chapterId!==p.chapterId):0;if(k<0)k=pool.findIndex(x=>x.topicId!==p.topicId);if(k<0)k=0;out.push(pool.splice(k,1)[0])}
+  return out;
+}
+function buildQueue(sc,mode,mix){
+  const t=today(),S=DB.settings,I=ix(),pool=scopeItems(sc);
+  const rk=i=>(I.chRank[i.chapterId]||0)*1e4+(I.tpRank[i.topicId]||0);
+  const byRec=(a,b)=>recall(a,t)-recall(b,t);
+  const cap=mode==='ten'?15:(mode==='weak'||mode==='extra')?20:mode==='section'?30:S.batch*4;
+  let list;
+  if(mode==='weak')list=pool.filter(isWeak).sort(byRec).slice(0,cap);
+  else if(mode==='extra')list=pool.filter(i=>i.st&&i.st.due>t).sort((a,b)=>a.st.due-b.st.due).slice(0,cap);
+  else{
+    const due=pool.filter(dueNow).sort((a,b)=>((isWeak(b)?1:0)-(isWeak(a)?1:0))||a.st.due-b.st.due||byRec(a,b));
+    const fresh=pool.filter(isNew).sort((a,b)=>rk(a)-rk(b)||a.ord-b.ord);
+    const lim=mode==='section'?cap:Math.max(0,S.newPerDay-newToday());
+    list=due.slice(0,cap);
+    list=list.concat(fresh.slice(0,Math.min(cap-list.length,lim)));
+  }
+  const out=mix?interleave(list):list.sort((a,b)=>(a.st?0:1)-(b.st?0:1)||rk(a)-rk(b)||a.ord-b.ord);
+  return out.map(i=>i.id);
+}
+function choicesFor(it){
+  if(it.type==='tf')return null;
+  const keep=o=>/(جميع|كل)\s*(ما|الاجابات|الإجابات)|ما\s*سبق|none of|all of the|لا\s*شيء\s*مما/i.test(o);
+  if(it.type==='mcq'){
+    let opts=it.opts.slice(),ans=it.ans;
+    if(!opts.some(keep)){const idx=shuffle(opts.map((_,i)=>i));opts=idx.map(i=>it.opts[i]);ans=idx.indexOf(it.ans)}
+    return{opts,ans};
+  }
+  if(it.opts&&it.opts.length>=2){const d=it.opts.filter(o=>norm(o)!==norm(it.ans)).slice(0,3);const opts=shuffle([it.ans,...d]);return{opts,ans:opts.indexOf(it.ans)}}
+  const seen=new Set([norm(it.ans)]);
+  const pool=shuffle(DB.items.filter(x=>x.id!==it.id&&x.type===it.type&&x.courseId===it.courseId)).sort((a,b)=>(a.chapterId===it.chapterId?0:1)-(b.chapterId===it.chapterId?0:1));
+  const d=[];for(const x of pool){const k=norm(x.ans);if(!k||seen.has(k))continue;seen.add(k);d.push(x.ans);if(d.length>=3)break}
+  if(d.length<2)return null;
+  const opts=shuffle([it.ans,...d]);return{opts,ans:opts.indexOf(it.ans)};
+}
+
+/* ---- text import / export ---- */
+const OPT_RE=/^\(?\s*([A-Da-dأابجد])\s*[\)\.\-–:،]\s*(.+)$/;
+const ANS_RE=/^(?:الإجابة الصحيحة|الاجابة الصحيحة|الإجابة|الاجابة|الجواب|answer|ans|correct)\s*[:：\-]\s*(.+)$/i;
+const EXP_RE=/^(?:شرح|تعليل|توضيح|ملاحظة|السبب|explanation|why|note)\s*[:：]\s*(.+)$/i;
+const PRE_RE=/^(ص\s*\/\s*خ|صح\s*(?:أو|او|\/)\s*خط[أا]|TF|T\/F|تعريف|مصطلح|t2d|d2t|فراغ|أكمل|اكمل|كلمة\s*مفتاحية|مفتاحية|مفتاح|keyword|kw|blank|fill|def)\s*[:：]\s*(.+)$/i;
+const ARROW=/\s*(?:=>|⇒|->)\s*/;
+const NUM_RE=/^\s*(?:س\s*[\d٠-٩]*\s*[:\.\-–]|[\d٠-٩]+\s*[\.\-–\)]|Q\s*\d*\s*[:\.\-])\s*/i;
+const LET={A:0,B:1,C:2,D:3,a:0,b:1,c:2,d:3,'أ':0,'ا':0,'ب':1,'ج':2,'د':3};
+const toBool=s=>{s=String(s).trim().replace(/[\.\*]/g,'');if(/^(صح|صحيح|صحيحة|نعم|true|t|✓|✔)$/i.test(s))return true;if(/^(خطأ|خطا|خاطئة|خاطئ|غلط|لا|false|f|✗|✘|x)$/i.test(s))return false;return null};
+const kindOf=p=>{p=p.replace(/\s+/g,'').toLowerCase();if(/^(ص\/خ|صح|tf|t\/f)/.test(p))return 'tf';if(p==='تعريف'||p==='def')return 'pair';if(p==='مصطلح'||p==='t2d')return 't2d';if(p==='d2t')return 'd2t';if(/^(فراغ|اكمل|أكمل|blank|fill)/.test(p))return 'fill';return 'kw'};
+function optMark(t){t=t.trim();let ok=false;if(/[*✓✔]\s*$/.test(t)){ok=true;t=t.replace(/\s*[*✓✔]+\s*$/,'')}return{t:t.trim(),ok}}
+function resolveAns(a,opts){a=a.trim().replace(/[\*\.\)]/g,'').trim();if(a.length===1&&LET[a]!==undefined&&LET[a]<opts.length)return LET[a];const k=norm(a);return opts.findIndex(o=>norm(o.t)===k)}
+function parseText(txt,both){
+  if(both===undefined)both=true;
+  const out={items:[],warns:[]};let ch=null,tp=null,cur=null,last=null;
+  const add=o=>{o.chN=ch;o.tpN=tp;out.items.push(o);last=o;return o};
+  function fin(){
+    if(!cur)return;const c=cur;cur=null;const q=c.q.trim();
+    if(c.opts.length){
+      if(c.opts.length<2||c.opts.length>4){out.warns.push('عدد الخيارات '+nA(c.opts.length)+' (المطلوب ٢–٤): «'+cut(q)+'»');return}
+      let ai=c.opts.findIndex(o=>o.ok);
+      if(ai<0&&c.ans!=null)ai=resolveAns(c.ans,c.opts);
+      if(ai<0){out.warns.push('بلا إجابة صحيحة: «'+cut(q)+'»');return}
+      add({type:'mcq',q,opts:c.opts.map(o=>o.t),ans:ai,exp:c.exp||''});
+    }else if(c.ans){
+      const b=toBool(c.ans);
+      if(b!==null&&!/_{2,}|…{2,}|\.{4,}/.test(q))add({type:'tf',q,ans:b,exp:c.exp||''});
+      else add({type:'fill',q,ans:c.ans.trim(),opts:[],exp:c.exp||''});
+    }else out.warns.push('سؤال بلا خيارات أو إجابة: «'+cut(q)+'»');
+  }
+  function single(pre,body){
+    let exp='';const ei=body.search(/\s\/\/\s/);
+    if(ei>=0){exp=body.slice(ei).replace(/^\s\/\/\s/,'').trim();body=body.slice(0,ei)}
+    const k=kindOf(pre),parts=body.split(ARROW);
+    if(parts.length<2||!parts[0].trim()||!parts[1].trim()){out.warns.push('ينقصه «=>»: «'+cut(body)+'»');return}
+    const L=parts[0].trim(),R=parts.slice(1).join(' => ').trim();
+    if(k==='tf'){const b=toBool(R);if(b===null){out.warns.push('إجابة غير مفهومة (صح/خطأ): «'+cut(L)+'»');return}add({type:'tf',q:L,ans:b,exp});return}
+    const rp=R.split('|').map(s=>s.trim()).filter(Boolean),ans=rp[0],opts=rp.length>1?rp:[];
+    if(k==='pair'){const g=uid();add({type:'t2d',q:L,ans,opts:[],exp,group:g});if(both)add({type:'d2t',q:ans,ans:L,opts:[],exp,group:g});return}
+    add({type:k,q:L,ans,opts,exp});
+  }
+  for(const raw of String(txt).split(/\r?\n/)){
+    const t=raw.trim();let m;
+    if(!t){fin();continue}
+    if(/^(\/\/|==)/.test(t))continue;
+    if((m=/^##\s*(.+)$/.exec(t))){fin();tp=m[1].trim();continue}
+    if((m=/^#\s*(.+)$/.exec(t))){fin();ch=m[1].trim();tp=null;continue}
+    if((m=PRE_RE.exec(t))){fin();single(m[1],m[2]);continue}
+    if((m=EXP_RE.exec(t))&&(cur||last)){if(cur)cur.exp=m[1].trim();else last.exp=m[1].trim();continue}
+    if((m=ANS_RE.exec(t))&&cur){cur.ans=m[1].trim();continue}
+    if(cur){
+      const pre=/^[*✓✔]/.test(t),t2=t.replace(/^[*✓✔]+\s*/,''),o=OPT_RE.exec(t2);
+      if(o){const mk=optMark(o[2]);cur.opts.push({t:mk.t,ok:pre||mk.ok});continue}
+      if(cur.opts.length)fin();else{cur.q+=' '+t;continue}
+    }
+    if(!cur&&ARROW.test(t)){single('تعريف',t);continue}
+    cur={q:t.replace(NUM_RE,''),opts:[],ans:null,exp:''};
+  }
+  fin();return out;
+}
+function toText(it){
+  const L='أبجد',e=it.exp?'\nشرح: '+it.exp:'';
+  if(it.type==='mcq')return it.q+'\n'+it.opts.map((o,i)=>L[i]+') '+o).join('\n')+'\nالإجابة: '+L[it.ans]+e;
+  const ex=it.exp?' // '+it.exp:'';
+  if(it.type==='tf')return 'ص/خ: '+it.q+' => '+(it.ans?'صح':'خطأ')+ex;
+  const pre={fill:'فراغ',t2d:'t2d',d2t:'d2t',kw:'كلمة مفتاحية'}[it.type];
+  return pre+': '+it.q+' => '+[it.ans].concat((it.opts||[]).filter(o=>o!==it.ans)).join(' | ')+ex;
+}
+//==UI==
+/* ====================== STORAGE ====================== */
+const idb={db:null,
+  open(){return new Promise((ok,no)=>{if(!window.indexedDB)return no(new Error('no idb'));const r=indexedDB.open('mudhakkirati',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{idb.db=r.result;ok()};r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error('blocked'))})},
+  req(r){return new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})},
+  get(k){return idb.req(idb.db.transaction('kv','readonly').objectStore('kv').get(k))},
+  set(k,v){return new Promise((ok,no)=>{const t=idb.db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)})},
+  del(k){return idb.req(idb.db.transaction('kv','readwrite').objectStore('kv').delete(k))},
+  keys(){return idb.req(idb.db.transaction('kv','readonly').objectStore('kv').getAllKeys())}};
+let idbOK=false,saveT=null;
+function scheduleSave(){clearTimeout(saveT);saveT=setTimeout(persist,350)}
+function touch(){IX=null;scheduleSave()}
+async function persist(){
+  clearTimeout(saveT);
+  const s=JSON.stringify(DB);
+  try{if(idbOK)await idb.set('db',s);else localStorage.setItem('mk_db',s)}
+  catch(e){try{localStorage.setItem('mk_db',s)}catch(_){toast('تعذّر الحفظ! صدّر نسخة احتياطية الآن')}}
+}
+async function backupNow(key){if(!idbOK)return false;try{await idb.set(key,JSON.stringify(DB));return true}catch(e){return false}}
+async function autoBackup(){
+  if(!idbOK||!DB.items.length)return;
+  const key='bk_'+new Date().toISOString().slice(0,10);
+  try{
+    const ks=await idb.keys();
+    if(!ks.includes(key)){await idb.set(key,JSON.stringify(DB));DB.settings.lastBackup=Date.now();scheduleSave()}
+    const bk=ks.filter(k=>String(k).startsWith('bk_')).sort();while(bk.length>6)await idb.del(bk.shift());
+    const pre=ks.filter(k=>String(k).startsWith('pre_')).sort();while(pre.length>5)await idb.del(pre.shift());
+  }catch(e){}
+}
+const SCHEMA=1;
+async function migrate(){
+  const old=DB.v||0;
+  if(old<SCHEMA){if(DB.items&&DB.items.length)await backupNow('pre_v'+old+'_'+Date.now());DB.v=SCHEMA;if(old>0)toast('رُقّيت البيانات إلى النسخة '+nA(SCHEMA)+' — نسخة احتياطية محفوظة')}
+  const b=blank();for(const k of Object.keys(b))if(DB[k]===undefined)DB[k]=b[k];
+  for(const k of Object.keys(b.settings))if(DB.settings[k]===undefined)DB.settings[k]=b.settings[k];
+}
+
+/* ====================== UI STATE ====================== */
+const $=s=>document.querySelector(s);
+const ui={tab:'home',course:null,pc:null};
+const lib={lvl:'courses',course:null,chapter:null,topic:null,q:''};
+const imp={course:null,chapter:'',topic:'',text:'',both:true,res:null};
+let Q=null,mctx={};
+const COLORS=['#0b6b62','#2563eb','#9333ea','#c2410c','#be123c','#4d7c0f'];
+const TL={mcq:'اختيار من متعدد',tf:'صح/خطأ',fill:'إكمال',t2d:'مصطلح←تعريف',d2t:'تعريف←مصطلح',kw:'كلمة مفتاحية'};
+const IC={home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',book:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 0 2 2h13',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',set:'M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',dots:'M5 12h.01M12 12h.01M19 12h.01',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',back:'M9 6l6 6-6 6'};
+const ic=(n,s=24)=>'<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+IC[n]+'"/></svg>';
+let toastT=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2800)}
+function openModal(h){const m=$('#modal');m.innerHTML='<div class="sheet">'+h+'</div>';m.hidden=false}
+function closeModal(){const m=$('#modal');m.hidden=true;m.innerHTML=''}
+function confirmBox(msg,label,fn,danger){mctx.fn=fn;openModal('<h2>تأكيد</h2><p>'+msg+'</p><button class="btn '+(danger?'dng':'pri')+'" data-act="mok">'+label+'</button><button class="btn" data-act="mclose">إلغاء</button>')}
+const defaultCourse=()=>{const t=today();const c=DB.courses.filter(c=>c.exam&&parseDay(c.exam)>=t).sort((a,b)=>parseDay(a.exam)-parseDay(b.exam))[0];return(c||DB.courses[0]||{}).id||null};
+const nearestExam=()=>DB.courses.filter(c=>c.exam&&parseDay(c.exam)>=today()).sort((a,b)=>parseDay(a.exam)-parseDay(b.exam))[0]||null;
+const pctCls=p=>p<60?'lo':p<80?'mid':'hi';
+const topicPath=i=>{const I=ix();return esc((I.chapter[i.chapterId]||{}).name+' · '+(I.topic[i.topicId]||{}).name)};
+
+/* ====================== VIEWS ====================== */
+const V={};
+function chipsHTML(sel,act,all){
+  return '<div class="chips">'+(all?'<button class="chip '+(sel==='all'?'on':'')+'" data-act="'+act+'" data-id="all">الكل</button>':'')+DB.courses.map(c=>'<button class="chip '+(sel===c.id?'on':'')+'" data-act="'+act+'" data-id="'+c.id+'">'+esc(c.name)+'</button>').join('')+'</div>';
+}
+V.home=function(){
+  const S=DB.settings,t=today();
+  if(!DB.courses.length){
+    return '<h1>مذاكرتي</h1><div class="card"><b>ابدأ بإنشاء مادتك الأولى</b><p class="mut">بعدها تلصق أسئلتك وتبدأ المراجعة.</p><label>اسم المادة</label><input id="fc-name" placeholder="مثال: نظم المعلومات الجغرافية" dir="auto"><label>موعد الامتحان</label><input id="fc-exam" type="date"><button class="btn pri" data-act="first-course">أنشئ المادة وأضف الأسئلة</button></div>';
+  }
+  if(ui.course!=='all'&&!ix().course[ui.course])ui.course=defaultCourse();
+  const all=ui.course==='all',c=all?nearestExam():ix().course[ui.course];
+  const its=all?DB.items:scopeItems({course:ui.course});
+  const due=its.filter(dueNow),newAvail=Math.min(its.filter(isNew).length,Math.max(0,S.newPerDay-newToday()));
+  const todo=due.length+newAvail,tomorrow=its.filter(i=>i.st&&i.st.due===t+1).length,weakN=its.filter(isWeak).length;
+  let h='<h1>مذاكرتي</h1>'+(DB.courses.length>1?chipsHTML(ui.course,'pick-course',true):'');
+  if(c){
+    const ex=c.exam?parseDay(c.exam):null,dd=ex!=null?ex-t:null,r=examRetention(c.id),pct=r==null?null:Math.round(r*100);
+    let cd='';
+    if(dd!=null)cd=dd>0?'<div class="big">'+nA(dd)+' <span style="font-size:1.1rem">'+dayWord(dd)+'</span></div><div class="mut">حتى الامتحان · '+fmtDay(ex)+'</div>':dd===0?'<div class="big" style="font-size:1.8rem">الامتحان اليوم</div>':'<div class="mut">انتهى الامتحان '+rel(ex)+'</div>';
+    h+='<div class="card"><div class="row"><span class="cdot" style="background:'+c.color+'"></span><b dir="auto">'+esc(c.name)+'</b></div>'+(cd||'<button class="btn sm" style="margin-top:8px" data-act="edit-course" data-id="'+c.id+'">حدّد موعد الامتحان</button>')+(pct!=null?'<div class="ret '+pctCls(pct)+'"><b>'+nA(pct)+'٪</b><span>تذكّرك المتوقع يوم الامتحان لو توقفت من الآن</span></div>':'')+'</div>';
+  }
+  if(!its.length){
+    h+='<div class="card"><b>لا توجد أسئلة بعد</b><p class="mut">الصق أسئلتك من كتابك لتبدأ.</p><button class="btn pri" data-act="go-import">استيراد أسئلة</button></div>';
+  }else{
+    h+='<div class="card"><div class="big">'+nA(todo)+'</div><div class="mut">سؤال لليوم · '+nA(due.length)+' مراجعة + '+nA(newAvail)+' جديد</div><div style="height:10px"></div>';
+    if(todo)h+='<button class="btn pri" data-act="start" data-m="normal">ابدأ</button>';
+    else h+='<div class="ret hi"><b>✓</b><span>أنهيت المطلوب اليوم.</span></div><button class="btn" style="margin-top:8px" data-act="start" data-m="extra">تدرّب إضافيًا</button>';
+    h+='</div><div class="g2"><button class="btn" data-act="start" data-m="ten">فجوة ١٠ دقائق</button><button class="btn" data-act="start" data-m="weak" '+(weakN?'':'disabled')+'>الضعيف ('+nA(weakN)+')</button></div>';
+    const tg={};
+    for(const i of its)if(i.st){const g=tg[i.topicId]||(tg[i.topicId]={reps:0,laps:0,id:i.topicId});g.reps+=i.st.reps;g.laps+=i.st.lapses}
+    const wk=Object.values(tg).filter(g=>g.reps>=2).map(g=>({...g,acc:(g.reps-g.laps)/g.reps})).filter(g=>g.acc<0.85).sort((a,b)=>a.acc-b.acc).slice(0,3);
+    h+='<h2>الأضعف عندي</h2>'+(wk.length?wk.map(g=>{const tp=ix().topic[g.id];const chn=tp?(ix().chapter[tp.chapterId]||{}).name:'';return '<div class="lrow"><button class="lmain" data-act="sec" data-kind="topic" data-id="'+g.id+'"><span class="sp"><b dir="auto">'+esc(tp?tp.name:'')+'</b><span class="mut">'+esc(chn)+' · دقة '+nA(Math.round(g.acc*100))+'٪</span></span></button></div>'}).join(''):'<div class="card mut">لا ضعف واضح حتى الآن.</div>');
+    h+='<div class="card mut" style="margin-top:10px">غدًا مستحق: <b>'+nA(tomorrow)+'</b> سؤال'+weekLine()+'</div>';
+    if(c&&c.exam){
+      const dd=parseDay(c.exam)-t,un=scopeItems({course:c.id}).filter(isNew).length;
+      if(dd>3&&un>0){const need=Math.ceil(un/(dd-3));if(need>S.newPerDay)h+='<div class="card warn"><b>تحتاج إلى ≈'+nA(need)+' سؤالًا جديدًا يوميًا</b><p class="mut" style="margin:4px 0 8px">بقي '+nA(un)+' سؤالًا لم تره و'+nA(dd)+' '+dayWord(dd)+'. المعدل الحالي '+nA(S.newPerDay)+'.</p><button class="btn sm" data-act="set-new" data-n="'+need+'">اعتمد '+nA(need)+' يوميًا</button></div>'}
+    }
+    if(DB.items.length>=5&&Date.now()-(S.lastExport||0)>7*DAY)h+='<div class="card warn"><b>لا توجد نسخة احتياطية خارجية'+(S.lastExport?' منذ '+nA(Math.floor((Date.now()-S.lastExport)/DAY))+' يومًا':'')+'</b><p class="mut" style="margin:4px 0 8px">احفظ ملفًا في Drive أو أرسله لنفسك.</p><button class="btn sm" data-act="exp-json">حفظ نسخة الآن</button></div>';
+  }
+  return h;
+};
+function weekLine(){const t=today(),days=new Set();for(let k=DB.attempts.length-1;k>=0;k--){const d=dayOf(DB.attempts[k].time);if(d<t-6)break;days.add(d)}return ' · درست في '+nA(days.size)+' من آخر ٧ أيام'}
+
+/* ---- library ---- */
+function rowH(o){
+  const d=Object.entries(o.d||{}).map(([k,v])=>'data-'+k+'="'+esc(v)+'"').join(' ');
+  return '<div class="lrow"><button class="lmain" data-act="'+o.act+'" '+d+'>'+(o.color?'<span class="cdot" style="background:'+o.color+'"></span>':'')+'<span class="sp"><b dir="'+dirOf(o.t)+'">'+esc(o.t)+'</b><span class="mut">'+o.s+'</span></span></button>'+(o.more?'<button class="ibtn" data-act="more" data-kind="'+o.more[0]+'" data-id="'+o.more[1]+'" aria-label="خيارات">'+ic('dots')+'</button>':'')+'</div>';
+}
+function itemRow(i){
+  const q=i.type==='mcq'||i.type==='tf'||i.type==='fill'?i.q:i.type==='d2t'?i.q:i.q;
+  const st=i.st?(i.st.due<=today()?'مستحق':'التالي '+rel(i.st.due)):'جديد';
+  return rowH({t:cut(q,70),s:'<span class="tag">'+TL[i.type]+'</span>'+st,act:'edit-item',d:{id:i.id}});
+}
+function searchRes(){
+  const k=norm(lib.q),I=ix();
+  const r=DB.items.filter(i=>norm(i.q).includes(k)||norm(ansText(i)||'').includes(k)||(i.opts||[]).some(o=>norm(o).includes(k))).slice(0,60);
+  if(!r.length)return '<div class="card mut">لا نتائج.</div>';
+  return '<div class="mut" style="margin-bottom:6px">'+nA(r.length)+(r.length===60?'+':'')+' نتيجة</div>'+r.map(i=>rowH({t:cut(i.q,70),s:'<span class="tag">'+TL[i.type]+'</span>'+esc((I.course[i.courseId]||{}).name+' › '+(I.chapter[i.chapterId]||{}).name+' › '+(I.topic[i.topicId]||{}).name),act:'edit-item',d:{id:i.id}})).join('');
+}
+function libBody(){
+  if(lib.q.trim())return searchRes();
+  const I=ix();let h='';
+  if(lib.lvl==='courses'){
+    h+=DB.courses.map(c=>{const its=scopeItems({course:c.id});return rowH({t:c.name,color:c.color,s:nA(DB.chapters.filter(x=>x.courseId===c.id).length)+' فصول · '+nA(its.length)+' سؤال'+(c.exam?' · امتحان '+fmtDay(parseDay(c.exam)):''),act:'lib-go',d:{lvl:'chapters',id:c.id},more:['course',c.id]})}).join('')||'<div class="card mut">لا توجد مواد.</div>';
+    h+='<button class="btn" data-act="new-course">+ مادة جديدة</button>';
+  }else if(lib.lvl==='chapters'){
+    const c=I.course[lib.course];
+    h+='<div class="top"><button class="ibtn" data-act="lib-up" aria-label="رجوع">'+ic('back')+'</button><h1 dir="auto">'+esc(c?c.name:'')+'</h1></div>';
+    h+=DB.chapters.filter(x=>x.courseId===lib.course).map(x=>rowH({t:x.name,s:nA(DB.topics.filter(t=>t.chapterId===x.id).length)+' مواضيع · '+nA(scopeItems({chapter:x.id}).length)+' سؤال',act:'lib-go',d:{lvl:'topics',id:x.id},more:['chapter',x.id]})).join('')||'<div class="card mut">لا فصول بعد — تُنشأ تلقائيًا عند الاستيراد.</div>';
+    h+='<button class="btn" data-act="add-chapter">+ فصل</button><button class="btn pri" style="margin-top:8px" data-act="go-import" data-course="'+lib.course+'">استيراد أسئلة إلى هذه المادة</button>';
+  }else if(lib.lvl==='topics'){
+    const x=I.chapter[lib.chapter];
+    h+='<div class="top"><button class="ibtn" data-act="lib-up" aria-label="رجوع">'+ic('back')+'</button><h1 dir="auto">'+esc(x?x.name:'')+'</h1></div>';
+    h+=DB.topics.filter(t=>t.chapterId===lib.chapter).map(t=>{const its=scopeItems({topic:t.id});return rowH({t:t.name,s:nA(its.length)+' سؤال · '+nA(its.filter(dueNow).length)+' مستحق',act:'lib-go',d:{lvl:'items',id:t.id},more:['topic',t.id]})}).join('')||'<div class="card mut">لا مواضيع بعد.</div>';
+    h+='<button class="btn" data-act="add-topic">+ موضوع</button><button class="btn" style="margin-top:8px" data-act="sec" data-kind="chapter" data-id="'+lib.chapter+'">ادرس هذا الفصل</button><button class="btn pri" style="margin-top:8px" data-act="go-import" data-course="'+lib.course+'" data-chapter="'+lib.chapter+'">استيراد أسئلة إلى هذا الفصل</button>';
+  }else{
+    const t=I.topic[lib.topic];
+    h+='<div class="top"><button class="ibtn" data-act="lib-up" aria-label="رجوع">'+ic('back')+'</button><h1 dir="auto">'+esc(t?t.name:'')+'</h1></div>';
+    h+=scopeItems({topic:lib.topic}).sort((a,b)=>a.ord-b.ord).map(itemRow).join('')||'<div class="card mut">لا أسئلة.</div>';
+    h+='<button class="btn" style="margin-top:6px" data-act="sec" data-kind="topic" data-id="'+lib.topic+'">ادرس هذا الموضوع</button><button class="btn pri" style="margin-top:8px" data-act="go-import" data-course="'+lib.course+'" data-chapter="'+lib.chapter+'" data-topic="'+lib.topic+'">إضافة أسئلة</button>';
+  }
+  return h;
+}
+V.lib=function(){return '<h1>المكتبة</h1><input id="libq" type="search" placeholder="ابحث في كل موادك…" value="'+esc(lib.q)+'" dir="auto"><div id="libres">'+libBody()+'</div>'};
+
+/* ---- import ---- */
+const SAMPLE='# الفصل الأول\n## الموضوع أ\nما عاصمة مصر؟\nأ) الإسكندرية\nب) القاهرة *\nج) أسوان\nد) الجيزة\nشرح: سطر واحد يفسّر الإجابة\n\nص/خ: خط الاستواء هو خط العرض صفر => صح\nفراغ: يقع نهر النيل في قارة ____ => أفريقيا | آسيا | أوروبا\nتعريف: GIS => نظام لجمع البيانات المكانية وتحليلها\nكلمة مفتاحية: إذا ورد «الأكبر مساحة» => روسيا';
+V.import=function(){
+  const cs=DB.courses;
+  if(!cs.length)return '<h1>استيراد</h1><div class="card">أنشئ مادة أولًا من الرئيسية.</div>';
+  if(!imp.course||!ix().course[imp.course])imp.course=cs[0].id;
+  const chs=DB.chapters.filter(c=>c.courseId===imp.course),tps=DB.topics.filter(t=>chs.some(c=>c.id===t.chapterId));
+  let h='<div class="top"><button class="ibtn" data-act="tab" data-t="lib" aria-label="رجوع">'+ic('back')+'</button><h1>استيراد أسئلة</h1></div><div class="card">';
+  h+='<label>المادة</label><select data-imp="course">'+cs.map(c=>'<option value="'+c.id+'" '+(c.id===imp.course?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select>';
+  h+='<label>الفصل (موجود أو جديد)</label><input data-imp="chapter" list="dl-ch" value="'+esc(imp.chapter)+'" placeholder="الفصل الأول" dir="auto"><datalist id="dl-ch">'+chs.map(c=>'<option value="'+esc(c.name)+'">').join('')+'</datalist>';
+  h+='<label>الموضوع (موجود أو جديد)</label><input data-imp="topic" list="dl-tp" value="'+esc(imp.topic)+'" placeholder="عام" dir="auto"><datalist id="dl-tp">'+tps.map(c=>'<option value="'+esc(c.name)+'">').join('')+'</datalist>';
+  h+='<label>الصق النص هنا</label><textarea data-imp="text" dir="auto" placeholder="الصق أسئلتك…">'+esc(imp.text)+'</textarea>';
+  h+='<label class="chk"><input type="checkbox" data-imp="both" '+(imp.both?'checked':'')+'> التعريفات باتجاهين (مصطلح←تعريف وتعريف←مصطلح)</label>';
+  h+='<label>أو افتح ملفًا نصيًا (.txt)</label><input type="file" accept=".txt,text/plain" data-file="txt">';
+  h+='<details><summary>طريقة الكتابة</summary><pre>'+esc(SAMPLE)+'</pre><div class="mut">* بعد الخيار أو «الإجابة: ب» تحدد الصحيح. «#» فصل و«##» موضوع. «//» للشرح داخل السطر. الفصل والموضوع في النص يتغلبان على الحقول أعلاه.</div></details>';
+  h+='<button class="btn pri" data-act="imp-parse">حلّل النص</button></div>';
+  if(imp.res){
+    const r=imp.res,cnt={};r.items.forEach(i=>cnt[i.type]=(cnt[i.type]||0)+1);
+    h+='<div class="card"><b>النتيجة: '+nA(r.items.length)+' عنصرًا</b><div class="mut">'+Object.entries(cnt).map(([k,v])=>TL[k]+' '+nA(v)).join(' · ')+'</div>';
+    if(r.warns.length)h+='<div class="card warn" style="margin-top:8px"><b>تنبيهات ('+nA(r.warns.length)+') — لن تُستورد:</b><div style="font-size:.85rem">'+r.warns.slice(0,8).map(w=>'• '+esc(w)).join('<br>')+'</div></div>';
+    h+=r.items.slice(0,4).map(i=>'<div class="mut" dir="auto" style="margin-top:6px">• '+esc(cut(i.q,60))+'</div>').join('');
+    h+='<button class="btn pri" style="margin-top:10px" '+(r.items.length?'':'disabled')+' data-act="imp-commit">أضف '+nA(r.items.length)+' إلى مادتي</button></div>';
+  }
+  return h;
+};
+
+/* ---- progress ---- */
+function spark(a){
+  const pts=[];a.forEach((p,i)=>{if(p[1])pts.push([i,p[0]/p[1]])});
+  if(!pts.length)return '<span class="mut">لا بيانات</span>';
+  const w=110,h=28,xy=pts.map(p=>(p[0]/13*(w-4)+2).toFixed(1)+','+(h-3-p[1]*(h-6)).toFixed(1));
+  return '<svg class="spark" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" aria-label="اتجاه آخر أسبوعين"><polyline points="'+xy.join(' ')+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>'+(pts.length===1?'<circle cx="'+xy[0].split(',')[0]+'" cy="'+xy[0].split(',')[1]+'" r="3" fill="currentColor"/>':'')+'</svg>';
+}
+function metCard(name,its,tr,small){
+  const m=mets(its);
+  const g=(l,v)=>'<div>'+l+'<b>'+v+'</b></div>';
+  return '<div class="card" style="padding:12px"><b dir="auto">'+esc(name)+'</b><div class="grid3">'+g('رأيت',nA(m.seen)+'/'+nA(m.total))+g('الدقة',m.acc==null?'—':nA(Math.round(m.acc*100))+'٪')+g('التذكّر الآن',m.ret==null?'—':nA(Math.round(m.ret*100))+'٪')+g('آخر دراسة',m.last==null?'—':rel(m.last))+g('التالي',m.nxt==null?'—':(m.nxt<=today()?'الآن':rel(m.nxt)))+'<div>آخر ١٤ يومًا'+spark(tr||[])+'</div></div>';
+}
+V.prog=function(){
+  if(!DB.courses.length)return '<h1>التقدم</h1><div class="card mut">لا توجد مواد بعد.</div>';
+  if(!ui.pc||!ix().course[ui.pc])ui.pc=ui.course&&ui.course!=='all'?ui.course:defaultCourse();
+  const I=ix(),t0=today(),T={},cut0=Date.now()-14*DAY;
+  for(let k=DB.attempts.length-1;k>=0;k--){
+    const a=DB.attempts[k];if(a.time<cut0)break;if(a.kind!=='first')continue;
+    const it=I.item[a.item];if(!it)continue;const di=dayOf(a.time)-(t0-13);if(di<0||di>13)continue;
+    for(const key of ['c'+it.courseId,'h'+it.chapterId,'t'+it.topicId]){const o=T[key]||(T[key]=Array.from({length:14},()=>[0,0]));o[di][1]++;if(a.ok)o[di][0]++}
+  }
+  const c=I.course[ui.pc];
+  let h='<h1>التقدم</h1>'+chipsHTML(ui.pc,'pick-pc',false);
+  h+=metCard('كل المادة — '+c.name,scopeItems({course:c.id}),T['c'+c.id]);
+  const ss=DB.sessions.filter(s=>s.course===c.id||!s.course);
+  h+='<div class="mut" style="margin:-4px 0 10px">'+nA(ss.length)+' جلسة · '+nA(Math.ceil(ss.reduce((a,s)=>a+(s.end-s.start),0)/60000))+' دقيقة دراسة</div>';
+  for(const ch of DB.chapters.filter(x=>x.courseId===c.id)){
+    const tps=DB.topics.filter(t=>t.chapterId===ch.id);
+    h+=metCard(ch.name,scopeItems({chapter:ch.id}),T['h'+ch.id]);
+    if(tps.length>1)h+='<details style="margin:-6px 0 12px"><summary>المواضيع ('+nA(tps.length)+')</summary>'+tps.map(t=>metCard(t.name,scopeItems({topic:t.id}),T['t'+t.id])).join('')+'</details>';
+  }
+  return h;
+};
+
+/* ---- settings ---- */
+V.set=function(){
+  const S=DB.settings;
+  let h='<h1>الإعدادات</h1><div class="card">';
+  h+='<label>نسبة التذكّر المطلوبة: <b id="v-ret">'+nA(Math.round(S.ret*100))+'٪</b></label><input type="range" min="0.8" max="0.97" step="0.01" value="'+S.ret+'" data-set="ret">';
+  h+='<label>عدد الأسئلة في الدفعة: <b id="v-batch">'+nA(S.batch)+'</b></label><input type="range" min="3" max="10" step="1" value="'+S.batch+'" data-set="batch">';
+  h+='<label>أسئلة جديدة في اليوم: <b id="v-newPerDay">'+nA(S.newPerDay)+'</b></label><input type="range" min="0" max="60" step="1" value="'+S.newPerDay+'" data-set="newPerDay">';
+  h+='<label class="chk"><input type="checkbox" data-set="interleave" '+(S.interleave?'checked':'')+'> مزج الفصول والمواضيع في الجلسة</label>';
+  h+='<label>المظهر</label><select data-set="theme"><option value="auto" '+(S.theme==='auto'?'selected':'')+'>حسب الهاتف</option><option value="light" '+(S.theme==='light'?'selected':'')+'>فاتح</option><option value="dark" '+(S.theme==='dark'?'selected':'')+'>داكن</option></select>';
+  h+='<label>حجم الخط: <b id="v-font">'+nA(Math.round(S.font*100))+'٪</b></label><input type="range" min="0.9" max="1.4" step="0.05" value="'+S.font+'" data-set="font"></div>';
+  h+='<h2>النسخ الاحتياطي</h2><div class="card"><div class="mut" style="margin-bottom:8px">البيانات محفوظة على هاتفك فقط. نسخة تلقائية داخلية يوميًا (آخر '+nA(6)+')'+(S.lastExport?' · آخر ملف خارجي: '+rel(dayOf(S.lastExport)):' · لم تحفظ ملفًا خارجيًا بعد')+'.</div>';
+  h+='<button class="btn pri" data-act="exp-json">حفظ نسخة كاملة (ملف)</button><div style="height:8px"></div><button class="btn" data-act="share-json">إرسالها (Drive / واتساب…)</button><div style="height:8px"></div><button class="btn" data-act="exp-txt">تصدير الأسئلة كنص قابل للاستيراد</button><div style="height:8px"></div><button class="btn" data-act="restore-list">استرجاع من نسخة داخلية</button>';
+  h+='<label style="margin-top:12px">استيراد ملف نسخة احتياطية (.json)</label><input type="file" accept=".json,application/json" data-file="json"></div>';
+  h+='<div class="card mut">الإصدار: المرحلة ١ · '+nA(DB.items.length)+' سؤال · '+nA(DB.attempts.length)+' محاولة محفوظة</div>';
+  return h;
+};
+
+/* ====================== RENDER ====================== */
+function navH(){
+  const T=[['home','الرئيسية','home'],['lib','المكتبة','book'],['prog','التقدم','chart'],['set','الإعدادات','set']];
+  return '<nav>'+T.map(x=>'<button class="'+((ui.tab===x[0]||(ui.tab==='import'&&x[0]==='lib'))?'on':'')+'" data-act="tab" data-t="'+x[0]+'">'+ic(x[2],26)+'<span>'+x[1]+'</span></button>').join('')+'</nav>';
+}
+function render(keep){
+  const y=window.scrollY;
+  $('#app').innerHTML='<main>'+V[ui.tab]()+'</main>'+navH();
+  window.scrollTo(0,keep?y:0);
+}
+function applySettings(){const S=DB.settings;document.documentElement.dataset.t=S.theme;document.documentElement.style.setProperty('--fs',S.font)}
+
+/* ====================== QUIZ ====================== */
+function mkEntry(id,retry){
+  const it=ix().item[id];if(!it)return null;
+  const e={id,retry:!!retry,res:null,first:null,chosen:null,rev:false,t0:0};
+  if(it.type==='tf')e.mode='tf';
+  else{const ch=choicesFor(it);if(ch){e.mode='mc';e.opts=ch.opts;e.ans=ch.ans}else e.mode='rv'}
+  return e;
+}
+function nextBatch(){
+  const B=DB.settings.batch;
+  let r=Q.retry.splice(0,Math.min(Q.retry.length,Math.ceil(B/2)));
+  const fresh=Q.pending.splice(0,B-r.length);
+  if(fresh.length<B-r.length)r=r.concat(Q.retry.splice(0,B-r.length-fresh.length));
+  const arr=[];let fi=0,ri=0;
+  for(let k=0;k<fresh.length+r.length;k++){
+    if(ri<r.length&&(k%2===1||fi>=fresh.length))arr.push(mkEntry(r[ri++],true));else arr.push(mkEntry(fresh[fi++],false));
+  }
+  Q.batch=arr.filter(Boolean);Q.bi=0;Q.bn++;Q.phase='q';
+}
+function startSession(sc,mode,mix){
+  const ids=buildQueue(sc,mode,mix);
+  if(!ids.length){toast(mode==='weak'?'لا أسئلة ضعيفة الآن':'لا شيء للدراسة الآن');return}
+  const sess={id:uid(),start:Date.now(),end:Date.now(),n:0,ok:0,course:sc.course||null,mode};
+  DB.sessions.push(sess);
+  Q={pending:ids,retry:[],tries:{},batch:[],bi:0,bn:0,n:0,ok:0,phase:'q',started:Date.now(),sess};
+  nextBatch();document.body.style.overflow='hidden';renderQuiz();scheduleSave();
+}
+function whyLine(e,it){
+  if(it.exp)return it.exp;
+  if(e.res==='bad'&&e.mode==='mc'){
+    const ct=norm(e.opts[e.chosen]);
+    if(ct.length>1){const o=DB.items.find(x=>x.id!==it.id&&x.courseId===it.courseId&&norm(ansText(x)||'')===ct);if(o)return 'اختلطت عليك مع سؤال آخر إجابته «'+e.opts[e.chosen]+'»: '+cut(o.q,50)}
+  }
+  return '';
+}
+function renderQuiz(){
+  const el=$('#quiz');
+  if(!Q){el.hidden=true;el.innerHTML='';document.body.style.overflow='';return}
+  el.hidden=false;
+  if(Q.phase==='sum'){el.innerHTML=sumView();return}
+  if(Q.phase==='end'){el.innerHTML=endView();return}
+  const e=Q.batch[Q.bi],it=ix().item[e.id];
+  if(!e.t0)e.t0=Date.now();
+  const done=e.res!==null,left=Q.pending.length+Q.retry.length;
+  const dots=Q.batch.map((x,k)=>'<button class="dotb" data-act="jump" data-i="'+k+'" aria-label="سؤال '+nA(k+1)+'"><span class="dot '+(x.res||'')+' '+(k===Q.bi?'cur':'')+'"></span></button>').join('');
+  const lab={mcq:'اختر الإجابة الصحيحة',tf:'صح أم خطأ؟',fill:'أكمل الفراغ',t2d:'عرّف هذا المصطلح',d2t:'ما المصطلح الذي يوافق هذا التعريف؟',kw:'إذا ظهرت هذه العبارة فالإجابة:'}[it.type];
+  let b='<div class="qmeta">'+topicPath(it)+(e.retry?' · <b style="color:var(--bad)">إعادة — أخطأت فيه قبل قليل</b>':'')+'</div><div class="qlab">'+lab+'</div><div class="qtxt" dir="'+dirOf(it.q)+'">'+esc(it.q)+'</div>';
+  if(e.mode==='mc'){
+    b+=e.opts.map((o,k)=>{let c='';if(done)c=k===e.ans?'ok':(k===e.chosen?'bad':'dim');return '<button class="opt '+c+'" '+(done?'disabled':'data-act="pick" data-i="'+k+'"')+'><span class="L">'+'ABCD'[k]+'</span><span class="t" dir="'+dirOf(o)+'">'+esc(o)+'</span></button>'}).join('');
+  }
+  if(e.mode==='rv'){
+    if(!e.rev&&!done)b+='<div class="ansbox" style="background:var(--card);border:2px dashed var(--line);font-weight:400;color:var(--mut)">فكّر في الإجابة (بصوت عالٍ أو في رأسك) ثم اكشفها.</div>';
+    else b+='<div class="ansbox" dir="'+dirOf(it.ans)+'">'+esc(it.ans)+'</div>';
+  }
+  if(done){
+    const ok=e.res==='ok';let corr='';
+    if(!ok){corr=e.mode==='mc'?'ABCD'[e.ans]+') '+e.opts[e.ans]:e.mode==='tf'?(it.ans?'صح':'خطأ'):it.ans}
+    const why=whyLine(e,it);
+    b+='<div class="fb '+e.res+'"><div class="fbh">'+(ok?'✓ صحيح':'✗ خطأ')+'</div>'+(!ok&&e.mode!=='rv'?'<div>الإجابة الصحيحة: <b dir="'+dirOf(corr)+'">'+esc(corr)+'</b></div>':'')+(why?'<div class="why" dir="'+dirOf(why)+'">'+esc(why)+'</div>':'')+'</div>';
+  }
+  let bot;
+  if(done){
+    const last=Q.bi===Q.batch.length-1;
+    bot='<div class="nav3"><button class="btn" data-act="prev" '+(Q.bi===0?'disabled':'')+'>› السابق</button><button class="btn" data-act="redo">مرة أخرى</button><button class="btn pri w2" data-act="next">'+(last?'إنهاء الدفعة':'التالي ‹')+'</button></div>';
+  }else if(e.mode==='mc'){
+    bot='<div class="abcd">'+e.opts.map((o,k)=>'<button data-act="pick" data-i="'+k+'">'+'ABCD'[k]+'</button>').join('')+'</div>';
+  }else if(e.mode==='tf'){
+    bot='<div class="tf2"><button data-act="pick-tf" data-v="1">صح</button><button data-act="pick-tf" data-v="0">خطأ</button></div>';
+  }else if(!e.rev){
+    bot='<button class="btn pri" data-act="reveal">اكشف الإجابة</button>';
+  }else{
+    bot='<div class="tf2"><button data-act="know" data-v="1" style="border-color:#22a35a;color:var(--ok)">عرفتها ✓</button><button data-act="know" data-v="0" style="border-color:#d93a2b;color:var(--bad)">لم أعرفها ✗</button></div>';
+  }
+  $('#quiz').innerHTML='<div class="qtop"><button class="ibtn" data-act="qclose" aria-label="إغلاق">'+ic('x')+'</button><div class="dots">'+dots+'</div><span class="mut" style="padding:0 8px">دفعة '+nA(Q.bn)+' · باقٍ '+nA(left)+'</span></div><div class="qbody" id="qbody">'+b+'</div><div class="qbot">'+bot+'</div>';
+}
+function answer(val){
+  const e=Q.batch[Q.bi],it=ix().item[e.id];if(!it)return;
+  let ok,ct;
+  if(e.mode==='mc'){ok=val===e.ans;e.chosen=val;ct=e.opts[val]}
+  else if(e.mode==='tf'){ok=val===it.ans;e.chosen=val;ct=val?'صح':'خطأ'}
+  else{ok=!!val;e.chosen=ok;ct=ok?'عرفتها':'لم أعرفها'}
+  const kind=e.first===null?(e.retry?'retry':'first'):'redo';
+  DB.attempts.push({time:Date.now(),item:it.id,ok,kind,chosen:ct,ms:Date.now()-(e.t0||Date.now())});
+  e.res=ok?'ok':'bad';e.t0=Date.now();
+  if(kind!=='redo'){
+    review(it,ok?3:1,kind==='first');
+    e.first=ok;Q.n++;if(ok)Q.ok++;
+    if(!ok){const k=Q.tries[it.id]=(Q.tries[it.id]||0)+1;if(k<4)Q.retry.push(it.id)}
+    Q.sess.n=Q.n;Q.sess.ok=Q.ok;Q.sess.end=Date.now();
+  }
+  scheduleSave();renderQuiz();
+}
+function sumView(){
+  const b=Q.batch,ok=b.filter(x=>x.first===true).length,miss=b.filter(x=>x.first===false),left=Q.pending.length+Q.retry.length;
+  const I=ix();
+  let h='<div class="qtop"><span style="padding:8px 12px;font-weight:800">الدفعة '+nA(Q.bn)+'</span></div><div class="qbody"><div class="bigstat">'+nA(ok)+'/'+nA(b.length)+'</div><p class="mut" style="text-align:center">'+(miss.length?'الأخطاء ستعود إليك في هذه الجلسة':'ممتاز، بلا أخطاء')+'</p>';
+  if(miss.length)h+=miss.map(e=>{const it=I.item[e.id];return '<div class="card"><div dir="'+dirOf(it.q)+'" style="font-weight:700">'+esc(cut(it.q,90))+'</div><div class="mut">الصحيح: <b dir="auto">'+esc(cut(String(ansText(it)),80))+'</b></div></div>'}).join('');
+  h+='</div><div class="qbot">'+(left?'<button class="btn pri" data-act="nb">الدفعة التالية'+(Q.retry.length?' (فيها '+nA(Q.retry.length)+' إعادة)':'')+'</button><div style="height:8px"></div><button class="btn" data-act="qfinish">إنهاء الجلسة</button>':'<button class="btn pri" data-act="qfinish">إنهاء الجلسة</button>')+'</div>';
+  return h;
+}
+function endView(){
+  const mins=Math.max(1,Math.round((Date.now()-Q.started)/60000)),t=today();
+  const sc=Q.sess.course?{course:Q.sess.course}:{};
+  const tm=scopeItems(sc).filter(i=>i.st&&i.st.due===t+1).length,left=scopeItems(sc).filter(dueNow).length;
+  return '<div class="qtop"><span style="padding:8px 12px;font-weight:800">انتهت الجلسة</span></div><div class="qbody"><div class="bigstat">'+(Q.n?nA(Math.round(Q.ok/Q.n*100)):'٠')+'٪</div><p class="mut" style="text-align:center">'+nA(Q.ok)+' صحيحة من '+nA(Q.n)+' إجابة · '+nA(mins)+' دقيقة</p><div class="card">غدًا مستحق: <b>'+nA(tm)+'</b> سؤال'+(left?'<br>ما زال مستحقًا اليوم: <b>'+nA(left)+'</b>':'')+'</div></div><div class="qbot">'+(left?'<button class="btn pri" data-act="qagain">تابع ('+nA(left)+' مستحقة)</button><div style="height:8px"></div>':'')+'<button class="btn '+(left?'':'pri')+'" data-act="qexit">العودة للرئيسية</button></div>';
+}
+function endBatch(){
+  const k=Q.batch.findIndex(x=>x.first===null);
+  if(k>=0){Q.bi=k;toast('بقي سؤال لم تُجب عنه');renderQuiz();return}
+  Q.phase='sum';persist();renderQuiz();
+}
+function finishSession(){Q.phase='end';Q.sess.end=Date.now();persist();renderQuiz()}
+
+/* ====================== ACTIONS ====================== */
+const A={};
+A.tab=d=>{ui.tab=d.t;if(d.t==='lib'){lib.q=''}render()};
+A['pick-course']=d=>{ui.course=d.id;render()};
+A['pick-pc']=d=>{ui.pc=d.id;render()};
+A['first-course']=()=>{
+  const n=$('#fc-name').value.trim();if(!n){toast('اكتب اسم المادة');return}
+  const c={id:uid(),name:n,exam:$('#fc-exam').value||'',color:COLORS[DB.courses.length%COLORS.length]};
+  DB.courses.push(c);touch();ui.course=c.id;imp.course=c.id;ui.tab='import';render();
+};
+A['go-import']=d=>{if(d.course)imp.course=d.course;if(d.chapter!==undefined){const x=ix().chapter[d.chapter];imp.chapter=x?x.name:''}else if(d.course&&!d.chapter)imp.chapter='';if(d.topic!==undefined){const x=ix().topic[d.topic];imp.topic=x?x.name:''}else imp.topic='';imp.res=null;ui.tab='import';render()};
+A.start=d=>{const sc=ui.course==='all'?{}:{course:ui.course};startSession(sc,d.m,DB.settings.interleave)};
+A.sec=d=>{
+  const sc={};sc[d.kind]=d.id;const its=scopeItems(sc);
+  mctx.sc=sc;
+  openModal('<h2>ابدأ الدراسة</h2><p class="mut">'+nA(its.filter(dueNow).length)+' مستحق · '+nA(its.filter(isNew).length)+' جديد في هذا القسم</p><label class="chk"><input type="checkbox" id="sec-mix"> امزج الأسئلة مع بعضها (اتركه مطفأً عند أول تعلّم للقسم)</label><button class="btn pri" data-act="sec-go">ابدأ</button><button class="btn" data-act="mclose">إلغاء</button>');
+};
+A['sec-go']=()=>{const mix=$('#sec-mix').checked;const sc=mctx.sc;closeModal();startSession(sc,'section',mix)};
+A['set-new']=d=>{DB.settings.newPerDay=+d.n;scheduleSave();render(true)};
+A.mclose=()=>closeModal();
+A.mok=()=>{const f=mctx.fn;closeModal();if(f)f()};
+/* library */
+A['lib-go']=d=>{
+  lib.lvl=d.lvl;
+  if(d.lvl==='chapters')lib.course=d.id;
+  if(d.lvl==='topics'){lib.chapter=d.id;lib.course=ix().chapter[d.id].courseId}
+  if(d.lvl==='items'){lib.topic=d.id;const t=ix().topic[d.id];lib.chapter=t.chapterId;lib.course=ix().chapter[t.chapterId].courseId}
+  render();
+};
+A['lib-up']=()=>{lib.lvl=lib.lvl==='items'?'topics':lib.lvl==='topics'?'chapters':'courses';render()};
+function courseModal(id){
+  const c=id?ix().course[id]:null;mctx.col=c?c.color:COLORS[DB.courses.length%COLORS.length];mctx.cid=id;
+  openModal('<h2>'+(c?'تعديل المادة':'مادة جديدة')+'</h2><label>الاسم</label><input id="cm-name" value="'+esc(c?c.name:'')+'" dir="auto"><label>موعد الامتحان</label><input id="cm-exam" type="date" value="'+esc(c?c.exam:'')+'"><label>اللون</label><div class="cols">'+COLORS.map(k=>'<button class="col '+(k===mctx.col?'on':'')+'" style="background:'+k+'" data-act="pickcol" data-c="'+k+'" aria-label="لون"></button>').join('')+'</div><button class="btn pri" data-act="save-course">حفظ</button><button class="btn" data-act="mclose">إلغاء</button>');
+}
+A['new-course']=()=>courseModal(null);
+A['edit-course']=d=>courseModal(d.id);
+A.pickcol=d=>{mctx.col=d.c;document.querySelectorAll('.col').forEach(x=>x.classList.toggle('on',x.dataset.c===d.c))};
+A['save-course']=()=>{
+  const n=$('#cm-name').value.trim();if(!n){toast('اكتب الاسم');return}
+  const ex=$('#cm-exam').value||'';
+  if(mctx.cid){const c=ix().course[mctx.cid];c.name=n;c.exam=ex;c.color=mctx.col;rescheduleCourse(c.id)}
+  else{const c={id:uid(),name:n,exam:ex,color:mctx.col};DB.courses.push(c);if(!ui.course)ui.course=c.id}
+  touch();closeModal();render(true);
+};
+A['add-chapter']=()=>{mctx.add='chapter';openModal('<h2>فصل جديد</h2><input id="nm" dir="auto" placeholder="اسم الفصل"><button class="btn pri" data-act="do-add">إضافة</button><button class="btn" data-act="mclose">إلغاء</button>')};
+A['add-topic']=()=>{mctx.add='topic';openModal('<h2>موضوع جديد</h2><input id="nm" dir="auto" placeholder="اسم الموضوع"><button class="btn pri" data-act="do-add">إضافة</button><button class="btn" data-act="mclose">إلغاء</button>')};
+A['do-add']=()=>{const n=$('#nm').value.trim();if(!n)return;if(mctx.add==='chapter')ensureChapter(lib.course,n);else ensureTopic(lib.chapter,n);touch();closeModal();render(true)};
+function ensureChapter(cid,name){let c=DB.chapters.find(x=>x.courseId===cid&&norm(x.name)===norm(name));if(!c){c={id:uid(),courseId:cid,name};DB.chapters.push(c);IX=null}return c}
+function ensureTopic(chid,name){let t=DB.topics.find(x=>x.chapterId===chid&&norm(x.name)===norm(name));if(!t){t={id:uid(),chapterId:chid,name};DB.topics.push(t);IX=null}return t}
+A.more=d=>{
+  mctx.k=d.kind;mctx.id=d.id;
+  openModal('<h2>خيارات</h2><button class="btn" data-act="ren">إعادة تسمية</button>'+(d.kind==='course'?'<button class="btn" data-act="edit-course" data-id="'+d.id+'">موعد الامتحان واللون</button>':'')+'<button class="btn" data-act="mv" data-dir="-1">▲ تحريك للأعلى</button><button class="btn" data-act="mv" data-dir="1">▼ تحريك للأسفل</button><button class="btn dng" data-act="del">حذف</button><button class="btn" data-act="mclose">إغلاق</button>');
+};
+const arrOf=k=>k==='course'?DB.courses:k==='chapter'?DB.chapters:DB.topics;
+A.ren=()=>{const o=ix()[mctx.k][mctx.id];openModal('<h2>إعادة تسمية</h2><input id="nm" dir="auto" value="'+esc(o.name)+'"><button class="btn pri" data-act="do-ren">حفظ</button><button class="btn" data-act="mclose">إلغاء</button>')};
+A['do-ren']=()=>{const n=$('#nm').value.trim();if(!n)return;ix()[mctx.k][mctx.id].name=n;touch();closeModal();render(true)};
+A.mv=d=>{
+  const arr=arrOf(mctx.k),o=ix()[mctx.k][mctx.id],par=mctx.k==='chapter'?'courseId':mctx.k==='topic'?'chapterId':null;
+  const sib=arr.filter(x=>!par||x[par]===o[par]),i=sib.indexOf(o),j=i+ +d.dir;
+  if(j<0||j>=sib.length){toast('لا يمكن التحريك أكثر');return}
+  const a=arr.indexOf(o),b=arr.indexOf(sib[j]);[arr[a],arr[b]]=[arr[b],arr[a]];touch();closeModal();render(true);
+};
+A.del=()=>{
+  const k=mctx.k,id=mctx.id,o=ix()[k][id];
+  const sc={};sc[k]=id;const n=scopeItems(sc).length;
+  closeModal();
+  confirmBox('سيُحذف «'+esc(o.name)+'» مع كل ما بداخله ('+nA(n)+' سؤال). سجل محاولاتك يبقى محفوظًا.','حذف',()=>{
+    if(k==='course'){const ch=DB.chapters.filter(x=>x.courseId===id).map(x=>x.id);DB.items=DB.items.filter(i=>i.courseId!==id);DB.topics=DB.topics.filter(t=>!ch.includes(t.chapterId));DB.chapters=DB.chapters.filter(x=>x.courseId!==id);DB.courses=DB.courses.filter(x=>x.id!==id);if(ui.course===id)ui.course=null;lib.lvl='courses'}
+    else if(k==='chapter'){const tp=DB.topics.filter(t=>t.chapterId===id).map(t=>t.id);DB.items=DB.items.filter(i=>i.chapterId!==id);DB.topics=DB.topics.filter(t=>t.chapterId!==id);DB.chapters=DB.chapters.filter(x=>x.id!==id)}
+    else{DB.items=DB.items.filter(i=>i.topicId!==id);DB.topics=DB.topics.filter(t=>t.id!==id)}
+    touch();render(true);
+  },true);
+};
+A['edit-item']=d=>{
+  const it=ix().item[d.id];mctx.iid=d.id;
+  openModal('<h2>تعديل السؤال</h2><div class="mut" style="margin-bottom:6px">'+TL[it.type]+' · '+topicPath(it)+'</div><textarea id="ed" dir="auto" style="min-height:220px">'+esc(toText(it))+'</textarea><button class="btn pri" data-act="save-item">حفظ</button><button class="btn dng" data-act="del-item">حذف السؤال</button><button class="btn" data-act="mclose">إلغاء</button>');
+};
+A['save-item']=()=>{
+  const it=ix().item[mctx.iid],r=parseText($('#ed').value,false);
+  if(!r.items.length){toast(r.warns[0]||'تعذّر فهم النص');return}
+  const f=r.items[0];Object.assign(it,{type:f.type,q:f.q,ans:f.ans,opts:f.opts||[],exp:f.exp||''});
+  r.items.slice(1).forEach(o=>DB.items.push({id:uid(),type:o.type,q:o.q,ans:o.ans,opts:o.opts||[],exp:o.exp||'',group:null,courseId:it.courseId,chapterId:it.chapterId,topicId:it.topicId,src:'book',created:Date.now(),ord:DB.seq++,st:null}));
+  touch();closeModal();render(true);
+};
+A['del-item']=()=>{const id=mctx.iid;closeModal();confirmBox('حذف هذا السؤال؟ سجل محاولاته يبقى محفوظًا.','حذف',()=>{DB.items=DB.items.filter(i=>i.id!==id);touch();render(true)},true)};
+/* import */
+A['imp-parse']=()=>{
+  if(!imp.text.trim()){toast('الصق النص أولًا');return}
+  imp.res=parseText(imp.text,imp.both);render(true);
+  if(!imp.res.items.length)toast('لم أجد أسئلة صالحة');
+};
+A['imp-commit']=()=>{
+  const r=imp.res,cid=imp.course;let add=0,dup=0;
+  const dc=(imp.chapter||'').trim()||'الفصل الأول',dt=(imp.topic||'').trim()||'عام';
+  for(const o of r.items){
+    const ch=ensureChapter(cid,o.chN||dc),tp=ensureTopic(ch.id,o.tpN||dt);
+    if(DB.items.some(x=>x.topicId===tp.id&&x.type===o.type&&norm(x.q)===norm(o.q))){dup++;continue}
+    DB.items.push({id:uid(),type:o.type,q:o.q,ans:o.ans,opts:o.opts||[],exp:o.exp||'',group:o.group||null,courseId:cid,chapterId:ch.id,topicId:tp.id,src:'book',created:Date.now(),ord:DB.seq++,st:null});add++;
+  }
+  touch();imp.text='';imp.res=null;ui.course=cid;ui.tab='home';render();
+  toast('أُضيف '+nA(add)+' سؤال'+(dup?' · تجاهلتُ '+nA(dup)+' مكرّرًا':''));
+};
+/* quiz */
+A.pick=d=>{const e=Q.batch[Q.bi];if(e.res!==null)return;answer(+d.i)};
+A['pick-tf']=d=>{const e=Q.batch[Q.bi];if(e.res!==null)return;answer(d.v==='1')};
+A.reveal=()=>{Q.batch[Q.bi].rev=true;renderQuiz()};
+A.know=d=>{const e=Q.batch[Q.bi];if(e.res!==null)return;answer(d.v==='1')};
+A.next=()=>{if(Q.bi<Q.batch.length-1){Q.bi++;renderQuiz();$('#qbody').scrollTop=0}else endBatch()};
+A.prev=()=>{if(Q.bi>0){Q.bi--;renderQuiz();$('#qbody').scrollTop=0}};
+A.jump=d=>{Q.bi=+d.i;renderQuiz()};
+A.redo=()=>{const e=Q.batch[Q.bi];e.res=null;e.chosen=null;e.rev=false;e.t0=Date.now();renderQuiz()};
+A.nb=()=>{if(!Q.pending.length&&!Q.retry.length){finishSession();return}nextBatch();renderQuiz()};
+A.qfinish=()=>{
+  if(Q.phase==='sum'&&Q.retry.length){
+    openModal('<h2>لديك أخطاء لم تُصحَّح</h2><p>أخطأت في '+nA(Q.retry.length)+' سؤالًا في هذه الجلسة. الأفضل أن تعيدها الآن قبل الإنهاء.</p><button class="btn pri" data-act="qretry">أعد الأخطاء الآن</button><button class="btn" data-act="qend">أنهِ الجلسة</button>');return;
+  }
+  finishSession();
+};
+A.qretry=()=>{closeModal();Q.pending=[];nextBatch();renderQuiz()};
+A.qend=()=>{closeModal();finishSession()};
+A.qclose=()=>{
+  if(!Q.n&&Q.phase==='q'){A.qexit();return}
+  openModal('<h2>إيقاف الجلسة؟</h2>'+(Q.retry.length?'<button class="btn pri" data-act="qretry">أعد أخطائي ('+nA(Q.retry.length)+') ثم أنهِ</button>':'')+'<button class="btn" data-act="qend">أنهِ الآن</button><button class="btn" data-act="mclose">تابع</button>');
+};
+A.qagain=()=>{const sc=Q.sess.course?{course:Q.sess.course}:{};Q=null;renderQuiz();startSession(sc,'normal',DB.settings.interleave)};
+A.qexit=()=>{persist();Q=null;renderQuiz();render()};
+/* backup */
+function dl(name,text,mime){const b=new Blob([text],{type:mime}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+const stamp=()=>new Date().toISOString().slice(0,10);
+A['exp-json']=()=>{DB.settings.lastExport=Date.now();scheduleSave();dl('mudhakkirati-'+stamp()+'.json',JSON.stringify(DB,null,1),'application/json');toast('حُفظ الملف في التنزيلات');if(ui.tab==='home'||ui.tab==='set')render(true)};
+A['share-json']=async()=>{
+  const f=new File([JSON.stringify(DB)],'mudhakkirati-'+stamp()+'.json',{type:'application/json'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'نسخة مذاكرتي'});DB.settings.lastExport=Date.now();scheduleSave();render(true)}else{toast('المشاركة غير متاحة — سأحفظ الملف');A['exp-json']()}}catch(e){}
+};
+A['exp-txt']=()=>{
+  const I=ix();let out='';
+  for(const c of DB.courses){
+    out+='// مادة: '+c.name+'\n';
+    for(const ch of DB.chapters.filter(x=>x.courseId===c.id)){
+      out+='\n# '+ch.name+'\n';
+      for(const tp of DB.topics.filter(x=>x.chapterId===ch.id)){
+        out+='\n## '+tp.name+'\n\n';
+        const seenG=new Set();
+        for(const it of scopeItems({topic:tp.id}).sort((a,b)=>a.ord-b.ord)){out+=toText(it)+'\n\n'}
+      }
+    }
+    out+='\n';
+  }
+  dl('mudhakkirati-questions-'+stamp()+'.txt',out,'text/plain');toast('حُفظ الملف في التنزيلات');
+};
+A['restore-list']=async()=>{
+  if(!idbOK){toast('النسخ الداخلية غير متاحة على هذا المتصفح');return}
+  const ks=(await idb.keys()).filter(k=>/^(bk_|pre_)/.test(k)).sort().reverse();
+  if(!ks.length){toast('لا توجد نسخ داخلية بعد');return}
+  openModal('<h2>النسخ الداخلية</h2>'+ks.map(k=>'<button class="btn" data-act="restore" data-k="'+esc(k)+'">'+esc(String(k).replace('bk_','تلقائية ').replace(/^pre_/,'قبل ترقية '))+'</button>').join('')+'<button class="btn" data-act="mclose">إغلاق</button>');
+};
+async function restoreObj(o,label){
+  if(!o||!Array.isArray(o.courses)||!Array.isArray(o.items)){toast('ملف غير صالح');return}
+  confirmBox('سيُستبدل كل ما في التطبيق ('+nA(DB.items.length)+' سؤال) بما في '+label+' ('+nA(o.items.length)+' سؤال، '+nA((o.attempts||[]).length)+' محاولة). تُحفظ نسخة من وضعك الحالي أولًا.','استبدال',async()=>{
+    await backupNow('pre_restore_'+Date.now());DB=o;await migrate();IX=null;applySettings();await persist();ui.course=null;ui.pc=null;lib.lvl='courses';ui.tab='home';render();toast('تمت الاستعادة');
+  },true);
+}
+A.restore=async d=>{try{const raw=await idb.get(d.k);closeModal();restoreObj(JSON.parse(raw),'النسخة الداخلية')}catch(e){toast('تعذّرت القراءة')}};
+/* tab-less handlers */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');
+  if(e.target.id==='modal'){closeModal();return}
+  if(t&&!t.disabled&&A[t.dataset.act])A[t.dataset.act](t.dataset,t,e);
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='libq'){lib.q=t.value;$('#libres').innerHTML=libBody();return}
+  if(t.dataset.imp){const k=t.dataset.imp;if(k==='both')imp.both=t.checked;else if(k!=='course')imp[k]=t.value;return}
+  if(t.dataset.set){const k=t.dataset.set,S=DB.settings;
+    if(t.type==='checkbox')S[k]=t.checked;else if(k==='theme')S[k]=t.value;else S[k]=+t.value;
+    const lb=$('#v-'+k);if(lb)lb.textContent=k==='ret'?nA(Math.round(S.ret*100))+'٪':k==='font'?nA(Math.round(S.font*100))+'٪':nA(S[k]);
+    applySettings();scheduleSave();
+  }
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.imp==='course'){imp.course=t.value;imp.chapter='';imp.topic='';imp.res=null;render(true)}
+  if(t.dataset.file){
+    const f=t.files[0];if(!f)return;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      const txt=String(rd.result);
+      if(t.dataset.file==='txt'){imp.text=txt;imp.res=null;render(true);toast('تم تحميل الملف')}
+      else{try{restoreObj(JSON.parse(txt),'الملف')}catch(_){toast('الملف ليس نسخة صالحة')}}
+    };
+    rd.readAsText(f);
+  }
+});
+window.addEventListener('pagehide',()=>{persist()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+
+/* ====================== BOOT ====================== */
+async function init(){
+  try{await idb.open();idbOK=true}catch(e){idbOK=false}
+  let raw=null;
+  try{if(idbOK)raw=await idb.get('db')}catch(e){}
+  if(!raw)try{raw=localStorage.getItem('mk_db')}catch(e){}
+  if(raw){
+    try{DB=JSON.parse(raw)}
+    catch(e){
+      if(idbOK)try{await idb.set('corrupt_'+Date.now(),raw)}catch(_){}
+      DB=null;
+      if(idbOK){try{const ks=(await idb.keys()).filter(k=>String(k).startsWith('bk_')).sort().reverse();for(const k of ks){try{DB=JSON.parse(await idb.get(k));toast('استُرجعت آخر نسخة احتياطية سليمة');break}catch(_){}}}catch(_){}}
+    }
+  }
+  if(!DB)DB=blank();
+  await migrate();applySettings();
+  ui.course=defaultCourse();
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  render();autoBackup();
+}
+init();
+</script>
+</body>
+</html>
