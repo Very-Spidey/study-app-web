@@ -1,5 +1,5 @@
 /* مذاكرتي — offline shell. Put this file next to the HTML. */
-const C='mudhakirati-v1';
+const C='mudhakirati-v2';
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(C).then(c=>c.addAll(['./'])).catch(()=>{}).then(()=>self.skipWaiting()));
 });
