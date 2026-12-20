@@ -149,11 +149,86 @@ input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;ba
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--acc);margin-top:-9px;border:0}
 input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--acc)}
+/* ===== phase 2: review modes ===== */
+#play{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column}
+#play[hidden]{display:none}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 var(--s2)}
+.mtile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:88px;padding:10px 6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);color:var(--ink);font-size:var(--t4);font-weight:700;line-height:1.35;text-align:center}
+.mtile:active{background:var(--accbg);border-color:var(--acc)}
+.mtile .mi{color:var(--acc);height:22px;display:block}
+.mtile .mut{font-size:.7rem;font-weight:500;line-height:1.3}
+.mgrid.sm{margin-top:2px}
+.mgrid.sm .mtile{min-height:62px;font-size:.78rem;padding:6px 4px}
+.fcard{width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4) var(--s3);min-height:min(44vh,340px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s2);margin:0 0 var(--s2);transition:background .2s,border-color .2s}
+.fcard.back{background:var(--accbg);border-color:var(--acc)}
+.flab{font-size:var(--t4);font-weight:700;color:var(--acc)}
+.ftext{font-size:1.24rem;font-weight:600;line-height:1.85;word-break:break-word;max-width:100%}
+.fhint{font-size:.72rem;color:var(--mut)}
+.fsub{font-size:var(--t4);color:var(--mut);line-height:1.6;margin-bottom:2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.8em;color:var(--mut);direction:ltr;unicode-bidi:isolate;letter-spacing:.2px;white-space:nowrap}
+.fcard.back .en{color:var(--ink);opacity:.72}
+.grade{display:flex;gap:8px}
+.grade button{flex:1;min-height:56px;font-size:1rem;font-weight:700;border-radius:var(--r2);border:1px solid var(--line);background:transparent;color:var(--ink)}
+.grade .k{border-color:var(--ok);color:var(--ok)}
+.grade .m{border-color:var(--bad);color:var(--bad)}
+.grade button:active{background:var(--accbg)}
+.kbar{display:flex;align-items:center;gap:10px;margin-bottom:var(--s3)}
+.kbar .bar{flex:1}
+.kcount{font-size:var(--t4);font-weight:700;white-space:nowrap}
+.kcount .ok{color:var(--ok)}
+.kcount .bad{color:var(--bad)}
+.revlist .card{padding:12px 14px;margin-bottom:8px}
+.revlist .card .mut{font-size:var(--t4);margin-top:2px}
+#play .qbody{display:flex;flex-direction:column}
+.pmid{margin:auto 0;display:flex;flex-direction:column;gap:var(--s2);width:100%}
+.pmid .ansbox{margin-bottom:0}
+.kcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);display:flex;flex-direction:column;justify-content:center;gap:var(--s1);min-height:150px}
+.kcard .qtxt{margin-bottom:0}
+.stickybar{position:fixed;bottom:calc(64px + env(safe-area-inset-bottom));left:0;right:0;max-width:640px;margin:0 auto;padding:10px 16px;background:var(--bg);border-top:1px solid var(--line);display:flex;gap:8px;z-index:4}
+.stickybar .btn{margin:0}
+/* ===== phase 3: material / exam / search ===== */
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3) 16px;font-size:1.02rem;line-height:1.95;color:var(--ink);overflow-wrap:anywhere}
+.doc p{margin:0 0 14px;unicode-bidi:plaintext;text-align:start}
+.doc p:last-child{margin-bottom:0}
+.doc h2{font-size:1.16rem;margin:var(--s3) 0 var(--s2);line-height:1.6;unicode-bidi:plaintext;text-align:start}
+.doc h2:first-child{margin-top:0}
+.doc h3{font-size:1.02rem;margin:var(--s2) 0 var(--s1);color:var(--acc);unicode-bidi:plaintext;text-align:start}
+.doc ul,.doc ol{margin:0 0 14px;padding-inline-start:22px}
+.doc li{margin-bottom:7px;unicode-bidi:plaintext}
+.doc li::marker{color:var(--acc)}
+.doc b{font-weight:700}
+.matmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--t4);color:var(--mut);margin-bottom:2px}
+.matlabel{display:inline-flex;align-items:center;gap:5px;font-size:var(--t4);font-weight:700;color:var(--acc)}
+.mtitle{font-weight:700;font-size:var(--t2);line-height:1.6;margin:2px 0 2px;unicode-bidi:plaintext}
+/* exam overlay */
+#exam{position:fixed;inset:0;background:var(--bg);z-index:22;display:flex;flex-direction:column}
+#exam[hidden]{display:none}
+.etime{font-family:system-ui,sans-serif;direction:ltr;font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.5px;padding:0 6px;white-space:nowrap}
+.etime.warn{color:var(--bad)}
+.eprog{flex:1;min-width:0;text-align:center;font-size:var(--t4);color:var(--mut);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt.sel{border-color:var(--acc);background:var(--accbg)}
+.opt.sel .L{background:var(--acc);color:var(--accink)}
+.qgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:var(--s2) 0}
+.qgrid button{min-height:44px;border-radius:var(--r2);border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:var(--t4);font-family:system-ui,sans-serif;padding:0}
+.qgrid button.an{background:var(--accbg);border-color:var(--acc);color:var(--acc)}
+.qgrid button.cur{box-shadow:0 0 0 2px var(--acc)}
+.chrow{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:var(--t4)}
+.chrow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--ink)}
+.chrow .bar{width:60px;flex:none}
+.chrow .bar i{background:var(--ok)}
+.chrow .vv{font-weight:700;white-space:nowrap;color:var(--mut);font-size:.78rem;direction:ltr;font-family:system-ui,sans-serif}
+.wrongcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:8px}
+.wrongcard .qq{font-weight:600;line-height:1.7;unicode-bidi:plaintext}
+.wrongcard .aa{font-size:var(--t4);margin-top:5px;color:var(--mut);line-height:1.7;unicode-bidi:plaintext}
+.wrongcard .aa b{color:var(--ok);font-weight:700}
+.wrongcard .aa em{color:var(--bad);font-style:normal;text-decoration:line-through}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="quiz" hidden></div>
+<div id="play" hidden></div>
+<div id="exam" hidden></div>
 <div id="modal" hidden></div>
 <div id="toast" hidden></div>
 <noscript>يلزم تفعيل جافاسكربت.</noscript>
@@ -177,8 +252,8 @@ const dayWord=n=>n===1?'يوم':n===2?'يومان':n<=10?'أيام':'يومًا'
 function rel(d){if(d==null)return '—';const k=d-today();if(k===0)return 'اليوم';if(k===1)return 'غدًا';if(k===-1)return 'أمس';if(k===2)return 'بعد يومين';if(k>2&&k<=10)return 'بعد '+nA(k)+' أيام';if(k>10)return 'بعد '+nA(k)+' يومًا';if(k===-2)return 'قبل يومين';if(k<-2&&k>=-10)return 'قبل '+nA(-k)+' أيام';return 'قبل '+nA(-k)+' يومًا'}
 
 let DB=null,IX=null;
-const blank=()=>({v:1,courses:[],chapters:[],topics:[],items:[],attempts:[],sessions:[],seq:0,settings:{ret:0.9,batch:5,newPerDay:10,interleave:true,theme:'auto',font:1,lastExport:0,lastBackup:0}});
-function ix(){if(IX)return IX;IX={course:{},chapter:{},topic:{},item:{},chRank:{},tpRank:{}};DB.courses.forEach(x=>IX.course[x.id]=x);DB.chapters.forEach((x,i)=>{IX.chapter[x.id]=x;IX.chRank[x.id]=i});DB.topics.forEach((x,i)=>{IX.topic[x.id]=x;IX.tpRank[x.id]=i});DB.items.forEach(x=>IX.item[x.id]=x);return IX}
+const blank=()=>({v:1,courses:[],chapters:[],topics:[],items:[],attempts:[],sessions:[],notes:[],exams:[],seq:0,settings:{ret:0.9,batch:5,newPerDay:10,interleave:true,theme:'auto',font:1,lastExport:0,lastBackup:0,examN:20,examMin:0}});
+function ix(){if(IX)return IX;IX={course:{},chapter:{},topic:{},item:{},note:{},chRank:{},tpRank:{}};DB.courses.forEach(x=>IX.course[x.id]=x);DB.chapters.forEach((x,i)=>{IX.chapter[x.id]=x;IX.chRank[x.id]=i});DB.topics.forEach((x,i)=>{IX.topic[x.id]=x;IX.tpRank[x.id]=i});DB.items.forEach(x=>IX.item[x.id]=x);DB.notes.forEach(x=>IX.note[x.id]=x);return IX}
 
 /* ---- FSRS-5 ---- */
 const W=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
@@ -371,10 +446,10 @@ async function autoBackup(){
     const pre=ks.filter(k=>String(k).startsWith('pre_')).sort();while(pre.length>5)await idb.del(pre.shift());
   }catch(e){}
 }
-const SCHEMA=1;
+const SCHEMA=2;
 async function migrate(){
   const old=DB.v||0;
-  if(old<SCHEMA){if(DB.items&&DB.items.length)await backupNow('pre_v'+old+'_'+Date.now());DB.v=SCHEMA;if(old>0)toast('رُقّيت البيانات إلى النسخة '+nA(SCHEMA)+' — نسخة احتياطية محفوظة')}
+  if(old<SCHEMA){if(DB.items&&DB.items.length)await backupNow('pre_v'+old+'_'+Date.now());DB.v=SCHEMA;if(old>0&&DB.items&&DB.items.length)toast('رُقّيت البيانات إلى النسخة '+nA(SCHEMA)+' — نسخة احتياطية محفوظة')}
   const b=blank();for(const k of Object.keys(b))if(DB[k]===undefined)DB[k]=b[k];
   for(const k of Object.keys(b.settings))if(DB.settings[k]===undefined)DB.settings[k]=b.settings[k];
 }
@@ -387,7 +462,7 @@ const imp={course:null,chapter:'',topic:'',text:'',both:true,res:null};
 let Q=null,mctx={};
 const COLORS=['#0b6b62','#2563eb','#9333ea','#c2410c','#be123c','#4d7c0f'];
 const TL={mcq:'اختيار من متعدد',tf:'صح/خطأ',fill:'إكمال',t2d:'مصطلح←تعريف',d2t:'تعريف←مصطلح',kw:'كلمة مفتاحية'};
-const IC={home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',book:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 0 2 2h13',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',set:'M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',dots:'M5 12h.01M12 12h.01M19 12h.01',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',back:'M9 6l6 6-6 6'};
+const IC={home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',book:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 0 2 2h13',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',set:'M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',dots:'M5 12h.01M12 12h.01M19 12h.01',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',back:'M9 6l6 6-6 6',doc:'M7 3h7l4 4v14H7zM14 3v4h4M10 12h6M10 16h6',pencil:'M4 20h4L20 8l-4-4L4 16zM14 6l4 4',clock:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'};
 const ic=(n,s=24)=>'<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+IC[n]+'"/></svg>';
 let toastT=null;
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2800)}
@@ -398,6 +473,26 @@ const defaultCourse=()=>{const t=today();const c=DB.courses.filter(c=>c.exam&&pa
 const nearestExam=()=>DB.courses.filter(c=>c.exam&&parseDay(c.exam)>=today()).sort((a,b)=>parseDay(a.exam)-parseDay(b.exam))[0]||null;
 const pctCls=p=>p<60?'lo':p<80?'mid':'hi';
 const topicPath=i=>{const I=ix();return esc((I.chapter[i.chapterId]||{}).name+' · '+(I.topic[i.topicId]||{}).name)};
+/* ---- phase 3: reading material ---- */
+const wordCount=b=>{const s=String(b||'').trim();return s?s.split(/\s+/).length:0};
+const notesFor=sc=>DB.notes.filter(n=>(!sc.topic||n.topicId===sc.topic)&&(!sc.chapter||n.chapterId===sc.chapter)&&(!sc.course||n.courseId===sc.course));
+const notePath=n=>{const I=ix();return [(I.course[n.courseId]||{}).name,(I.chapter[n.chapterId]||{}).name,n.topicId?(I.topic[n.topicId]||{}).name:''].filter(Boolean).join(' › ')};
+function richText(body){
+  const lines=String(body||'').replace(/\r/g,'').split('\n');
+  let out='',para=[],list=null,listT='ul';
+  const inline=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  const fp=()=>{if(para.length){out+='<p dir="auto">'+para.map(inline).join('<br>')+'</p>';para=[]}};
+  const fl=()=>{if(list){out+='<'+listT+'>'+list.map(x=>'<li dir="auto">'+x+'</li>').join('')+'</'+listT+'>';list=null}};
+  for(const raw of lines){
+    const t=raw.trim();let m;
+    if(!t){fp();fl();continue}
+    if((m=/^(#{1,3})\s+(.+)$/.exec(t))){fp();fl();out+=m[1].length>2?'<h3 dir="auto">'+inline(m[2])+'</h3>':'<h2 dir="auto">'+inline(m[2])+'</h2>';continue}
+    if((m=/^[-•*]\s+(.+)$/.exec(t))){fp();if(list&&listT!=='ul')fl();listT='ul';(list=list||[]).push(inline(m[1]));continue}
+    if((m=/^(\d+)[\.\)\-]\s+(.+)$/.exec(t))){fp();if(list&&listT!=='ol')fl();listT='ol';(list=list||[]).push(inline(m[2]));continue}
+    fl();para.push(t);
+  }
+  fp();fl();return out||'<p class="mut">لا يوجد نص.</p>';
+}
 
 /* ====================== VIEWS ====================== */
 const V={};
@@ -414,13 +509,15 @@ V.home=function(){
   const its=all?DB.items:scopeItems({course:ui.course});
   const due=its.filter(dueNow),newAvail=Math.min(its.filter(isNew).length,Math.max(0,S.newPerDay-newToday()));
   const todo=due.length+newAvail,tomorrow=its.filter(i=>i.st&&i.st.due===t+1).length,weakN=its.filter(isWeak).length;
-  let h='<h1>مذاكرتي</h1>'+(DB.courses.length>1?chipsHTML(ui.course,'pick-course',true):'');
+  let h='<div class="top"><h1>مذاكرتي</h1><button class="ibtn" data-act="go-search" aria-label="بحث في كل شيء">'+ic('search')+'</button></div>'+(DB.courses.length>1?chipsHTML(ui.course,'pick-course',true):'');
   if(c){
     const ex=c.exam?parseDay(c.exam):null,dd=ex!=null?ex-t:null,r=examRetention(c.id),pct=r==null?null:Math.round(r*100);
     let cd='';
     if(dd!=null)cd=dd>0?'<div class="big">'+nA(dd)+' <span style="font-size:1.1rem">'+dayWord(dd)+'</span></div><div class="mut">حتى الامتحان · '+fmtDay(ex)+'</div>':dd===0?'<div class="big" style="font-size:1.8rem">الامتحان اليوم</div>':'<div class="mut">انتهى الامتحان '+rel(ex)+'</div>';
     h+='<div class="card"><div class="row"><span class="cdot" style="background:'+c.color+'"></span><b dir="auto">'+esc(c.name)+'</b></div>'+(cd||'<button class="btn sm" style="margin-top:8px" data-act="edit-course" data-id="'+c.id+'">حدّد موعد الامتحان</button>')+(pct!=null?'<div class="ret '+pctCls(pct)+'"><b>'+nA(pct)+'٪</b><span>تذكّرك المتوقع يوم الامتحان لو توقفت من الآن</span></div>':'')+'</div>';
   }
+  const pendEx=DB.exams.filter(e=>!e.done).sort((a,b)=>b.start-a.start)[0];
+  if(pendEx)h+='<div class="card warn"><b>لديك محاكاة لم تنته</b><p class="mut" style="margin:4px 0 8px">'+nA(pendEx.qs.length)+' سؤالًا · بقي '+nA(exFmt(pendEx.deadline-Date.now()))+'</p><button class="btn sm" data-act="ex-resume">أكمل المحاكاة</button></div>';
   if(!its.length){
     h+='<div class="card"><b>لا توجد أسئلة بعد</b><p class="mut">الصق أسئلتك من كتابك لتبدأ.</p><button class="btn pri" data-act="go-import">استيراد أسئلة</button></div>';
   }else{
@@ -428,9 +525,11 @@ V.home=function(){
     if(todo)h+='<button class="btn pri" data-act="start" data-m="normal">ابدأ</button>';
     else h+='<div class="ret hi"><b>✓</b><span>أنهيت المطلوب اليوم.</span></div><button class="btn" style="margin-top:8px" data-act="start" data-m="extra">تدرّب إضافيًا</button>';
     h+='</div><div class="g2"><button class="btn" data-act="start" data-m="ten">فجوة ١٠ دقائق</button><button class="btn" data-act="start" data-m="weak" '+(weakN?'':'disabled')+'>الضعيف ('+nA(weakN)+')</button></div>';
+    h+='<button class="btn" style="margin-bottom:var(--s2)" data-act="exam-setup">'+ic('clock',18)+' محاكاة امتحان · مؤقّت</button>';
     const tg={};
     for(const i of its)if(i.st){const g=tg[i.topicId]||(tg[i.topicId]={reps:0,laps:0,id:i.topicId});g.reps+=i.st.reps;g.laps+=i.st.lapses}
     const wk=Object.values(tg).filter(g=>g.reps>=2).map(g=>({...g,acc:(g.reps-g.laps)/g.reps})).filter(g=>g.acc<0.85).sort((a,b)=>a.acc-b.acc).slice(0,3);
+    h+='<h2>أوضاع المراجعة</h2>'+modesHTML(ui.course&&ui.course!=='all'?{course:ui.course}:{});
     h+='<h2>الأضعف عندي</h2>'+(wk.length?wk.map(g=>{const tp=ix().topic[g.id];const chn=tp?(ix().chapter[tp.chapterId]||{}).name:'';return '<div class="lrow"><button class="lmain" data-act="sec" data-kind="topic" data-id="'+g.id+'"><span class="sp"><b dir="auto">'+esc(tp?tp.name:'')+'</b><span class="mut">'+esc(chn)+' · دقة '+nA(Math.round(g.acc*100))+'٪</span></span></button></div>'}).join(''):'<div class="card mut">لا ضعف واضح حتى الآن.</div>');
     h+='<div class="card mut">غدًا مستحق: <b>'+nA(tomorrow)+'</b> سؤال'+weekLine()+'</div>';
     if(c&&c.exam){
@@ -454,10 +553,39 @@ function itemRow(i){
   return rowH({t:cut(q,70),s:'<span class="tag">'+TL[i.type]+'</span>'+st,act:'edit-item',d:{id:i.id}});
 }
 function searchRes(){
-  const k=norm(lib.q),I=ix();
-  const r=DB.items.filter(i=>norm(i.q).includes(k)||norm(ansText(i)||'').includes(k)||(i.opts||[]).some(o=>norm(o).includes(k))).slice(0,60);
-  if(!r.length)return '<div class="card mut">لا نتائج.</div>';
-  return '<div class="mut" style="margin-bottom:6px">'+nA(r.length)+(r.length===60?'+':'')+' نتيجة</div>'+r.map(i=>rowH({t:cut(i.q,70),s:'<span class="tag">'+TL[i.type]+'</span>'+esc((I.course[i.courseId]||{}).name+' › '+(I.chapter[i.chapterId]||{}).name+' › '+(I.topic[i.topicId]||{}).name),act:'edit-item',d:{id:i.id}})).join('');
+  const q=lib.q.trim(),k=norm(q);
+  if(!k)return '';
+  const toks=k.split(' ').filter(Boolean),I=ix();
+  const hay=(...fs)=>norm(fs.filter(Boolean).join(' '));
+  const hit=h=>toks.every(t=>h.includes(t));
+  const sec=(t,n)=>'<div class="mut" style="margin:16px 0 8px;font-weight:700;color:var(--acc)">'+t+' · '+nA(n)+'</div>';
+  let h='',total=0;
+  const cs=DB.courses.filter(c=>hit(hay(c.name)));
+  if(cs.length){h+=sec('المواد',cs.length)+cs.map(c=>rowH({t:c.name,color:c.color,s:nA(DB.chapters.filter(x=>x.courseId===c.id).length)+' فصول · '+nA(scopeItems({course:c.id}).length)+' سؤال',act:'lib-go',d:{lvl:'chapters',id:c.id}})).join('');total+=cs.length}
+  const chs=DB.chapters.filter(c=>hit(hay(c.name,(I.course[c.courseId]||{}).name)));
+  if(chs.length){h+=sec('الفصول',chs.length)+chs.slice(0,12).map(c=>rowH({t:c.name,s:esc((I.course[c.courseId]||{}).name)+' · '+nA(scopeItems({chapter:c.id}).length)+' سؤال',act:'lib-go',d:{lvl:'topics',id:c.id}})).join('');total+=chs.length}
+  const tps=DB.topics.filter(t=>hit(hay(t.name,(I.chapter[t.chapterId]||{}).name)));
+  if(tps.length){h+=sec('المواضيع',tps.length)+tps.slice(0,12).map(t=>rowH({t:t.name,s:esc((I.chapter[t.chapterId]||{}).name)+' · '+nA(scopeItems({topic:t.id}).length)+' سؤال'+(notesFor({topic:t.id}).length?' · مادة':''),act:'lib-go',d:{lvl:'items',id:t.id}})).join('');total+=tps.length}
+  const ns=DB.notes.filter(n=>hit(hay(n.title,n.body)));
+  if(ns.length){h+=sec('المادة المقروءة',ns.length)+ns.slice(0,10).map(n=>rowH({t:n.title,s:esc((I.chapter[n.chapterId]||{}).name)+' · '+nA(wordCount(n.body))+' كلمة',act:'read-note',d:{id:n.id}})).join('');total+=ns.length}
+  const its=DB.items.filter(i=>hit(hay(i.q,ansText(i),(i.opts||[]).join(' '),i.exp)));
+  if(its.length){h+=sec('الأسئلة',its.length)+its.slice(0,40).map(i=>rowH({t:cut(i.q,70),s:'<span class="tag">'+TL[i.type]+'</span>'+esc((I.chapter[i.chapterId]||{}).name),act:'view-item',d:{id:i.id}})).join('');total+=its.length}
+  if(!total)return '<div class="card mut">لا نتائج لـ«'+esc(q)+'».</div>';
+  return h;
+}
+function noteCard(n,lab){
+  return '<div class="card" style="padding:13px 14px"><div class="matmeta"><span class="matlabel">'+ic('doc',15)+' '+(lab||'المادة')+'</span><span>'+nA(wordCount(n.body))+' كلمة</span>'+(n.updated?'<span>· عُدّلت '+rel(dayOf(n.updated))+'</span>':'')+'</div><div class="mtitle" dir="auto">'+esc(n.title)+'</div><div class="row" style="gap:8px;margin-top:8px"><button class="btn" style="min-height:44px;font-size:var(--t4)" data-act="read-note" data-id="'+n.id+'">'+ic('doc',16)+' اقرأ</button><button class="ibtn" data-act="more" data-kind="note" data-id="'+n.id+'" aria-label="خيارات">'+ic('dots')+'</button></div></div>';
+}
+function matBanner(chapterId,topicId){
+  const ns=DB.notes.filter(n=>n.topicId===topicId),chs=DB.notes.filter(n=>!n.topicId&&n.chapterId===chapterId);
+  let h=ns.map(n=>noteCard(n,'مادة الموضوع')).join('')+chs.map(n=>noteCard(n,'مادة الفصل')).join('');
+  h+='<button class="btn '+(ns.length?'':'ghost')+'" style="margin-bottom:var(--s2)" data-act="mat-new" data-chapter="'+chapterId+'" data-topic="'+topicId+'">+ '+(ns.length?'مادة أخرى لهذا الموضوع':'الصق مادة هذا الموضوع')+'</button>';
+  return h;
+}
+function matChapterList(chapterId){
+  const ns=DB.notes.filter(n=>n.chapterId===chapterId);
+  if(!ns.length)return '<button class="btn ghost" style="margin-bottom:var(--s2)" data-act="mat-new" data-chapter="'+chapterId+'">+ الصق مادة هذا الفصل</button>';
+  return '<h2 style="margin-top:0">المادة</h2>'+ns.map(n=>noteCard(n,n.topicId?'موضوع':'الفصل')).join('');
 }
 function libBody(){
   if(lib.q.trim())return searchRes();
@@ -468,22 +596,80 @@ function libBody(){
   }else if(lib.lvl==='chapters'){
     const c=I.course[lib.course];
     h+='<div class="top"><button class="ibtn" data-act="lib-up" aria-label="رجوع">'+ic('back')+'</button><h1 dir="auto">'+esc(c?c.name:'')+'</h1></div>';
+    h+=modesHTML({course:lib.course},true);
+    h+='<button class="btn" style="margin-bottom:var(--s2)" data-act="exam-setup" data-course="'+lib.course+'">'+ic('clock',18)+' محاكاة امتحان على المادة</button>';
     h+=DB.chapters.filter(x=>x.courseId===lib.course).map(x=>rowH({t:x.name,s:nA(DB.topics.filter(t=>t.chapterId===x.id).length)+' مواضيع · '+nA(scopeItems({chapter:x.id}).length)+' سؤال',act:'lib-go',d:{lvl:'topics',id:x.id},more:['chapter',x.id]})).join('')||'<div class="card mut">لا فصول بعد — تُنشأ تلقائيًا عند الاستيراد.</div>';
     h+='<button class="btn ghost" data-act="add-chapter">+ فصل</button><button class="btn pri" style="margin-top:8px" data-act="go-import" data-course="'+lib.course+'">استيراد أسئلة إلى هذه المادة</button>';
   }else if(lib.lvl==='topics'){
     const x=I.chapter[lib.chapter];
     h+='<div class="top"><button class="ibtn" data-act="lib-up" aria-label="رجوع">'+ic('back')+'</button><h1 dir="auto">'+esc(x?x.name:'')+'</h1></div>';
+    h+=matChapterList(lib.chapter);
+    h+=modesHTML({chapter:lib.chapter},true);
     h+=DB.topics.filter(t=>t.chapterId===lib.chapter).map(t=>{const its=scopeItems({topic:t.id});return rowH({t:t.name,s:nA(its.length)+' سؤال · '+nA(its.filter(dueNow).length)+' مستحق',act:'lib-go',d:{lvl:'items',id:t.id},more:['topic',t.id]})}).join('')||'<div class="card mut">لا مواضيع بعد.</div>';
     h+='<button class="btn ghost" data-act="add-topic">+ موضوع</button><button class="btn" style="margin-top:8px" data-act="sec" data-kind="chapter" data-id="'+lib.chapter+'">ادرس هذا الفصل</button><button class="btn pri" style="margin-top:8px" data-act="go-import" data-course="'+lib.course+'" data-chapter="'+lib.chapter+'">استيراد أسئلة إلى هذا الفصل</button>';
   }else{
     const t=I.topic[lib.topic];
     h+='<div class="top"><button class="ibtn" data-act="lib-up" aria-label="رجوع">'+ic('back')+'</button><h1 dir="auto">'+esc(t?t.name:'')+'</h1></div>';
+    h+=matBanner(lib.chapter,lib.topic);
+    h+=modesHTML({topic:lib.topic},true);
     h+=scopeItems({topic:lib.topic}).sort((a,b)=>a.ord-b.ord).map(itemRow).join('')||'<div class="card mut">لا أسئلة.</div>';
     h+='<button class="btn" data-act="sec" data-kind="topic" data-id="'+lib.topic+'">ادرس هذا الموضوع</button><button class="btn pri" style="margin-top:8px" data-act="go-import" data-course="'+lib.course+'" data-chapter="'+lib.chapter+'" data-topic="'+lib.topic+'">إضافة أسئلة</button>';
   }
   return h;
 }
-V.lib=function(){return '<h1>المكتبة</h1><input id="libq" type="search" placeholder="ابحث في كل موادك…" value="'+esc(lib.q)+'" dir="auto"><div id="libres">'+libBody()+'</div>'};
+V.lib=function(){return '<h1>المكتبة</h1><input id="libq" type="search" placeholder="ابحث في كل شيء: مواضيع، أسئلة، مادة…" value="'+esc(lib.q)+'" dir="auto"><div id="libres">'+libBody()+'</div>'};
+
+/* ---- phase 3: reading material ---- */
+const mat={edit:null,read:null,from:null};
+V.mat=function(){
+  const I=ix();
+  let h='<div class="top"><h1>المادة</h1><button class="ibtn" data-act="mat-new" aria-label="مادة جديدة">'+ic('plus')+'</button></div>';
+  if(!DB.courses.length)return h+'<div class="card"><b>ابدأ بمادة أولًا</b><p class="mut">أنشئ مادة من الرئيسية ثم الصق مادتها هنا.</p><button class="btn pri" data-act="tab" data-t="home">الرئيسية</button></div>';
+  if(!DB.notes.length)return h+'<div class="card"><b>لا توجد مادة محفوظة بعد</b><p class="mut">الصق ملخص الفصل أو الموضوع كنص، فيبقى معك داخل التطبيق: تقرأه من هنا أو من صفحة الموضوع قبل أن تحلّ أسئلته.</p><button class="btn pri" data-act="mat-new">الصق مادة الآن</button></div>';
+  h+='<div class="mut" style="margin:-4px 0 10px">'+nA(DB.notes.length)+' مادة محفوظة · '+nA(DB.notes.reduce((a,n)=>a+wordCount(n.body),0))+' كلمة</div>';
+  for(const c of DB.courses){
+    const parts=[];
+    for(const ch of DB.chapters.filter(x=>x.courseId===c.id)){
+      const ns=DB.notes.filter(n=>n.chapterId===ch.id);
+      if(!ns.length)continue;
+      parts.push('<div class="mut" style="margin:14px 0 6px;font-weight:700">'+esc(ch.name)+'</div>');
+      parts.push(ns.map(n=>rowH({t:n.title,s:(n.topicId?esc((I.topic[n.topicId]||{}).name):'مادة الفصل')+' · '+nA(wordCount(n.body))+' كلمة',act:'read-note',d:{id:n.id},more:['note',n.id]})).join(''));
+    }
+    if(parts.length)h+='<h2 style="margin-top:var(--s3)"><span class="cdot" style="background:'+c.color+';margin-inline-end:8px"></span>'+esc(c.name)+'</h2>'+parts.join('');
+  }
+  const loose=DB.notes.filter(n=>!I.chapter[n.chapterId]);
+  if(loose.length)h+='<h2 style="margin-top:var(--s3)">مادة غير مرتبطة</h2>'+loose.map(n=>rowH({t:n.title,s:nA(wordCount(n.body))+' كلمة',act:'read-note',d:{id:n.id},more:['note',n.id]})).join('');
+  h+='<button class="btn ghost" style="margin-top:8px" data-act="mat-new">+ مادة جديدة</button>';
+  return h;
+};
+V.read=function(){
+  const n=mat.read?DB.notes.find(x=>x.id===mat.read):null;
+  if(!n){mat.read=null;return '<h1>المادة</h1><div class="card mut">لم تعد هذه المادة موجودة.</div><button class="btn" data-act="tab" data-t="mat">كل المادة</button>'}
+  let h='<div class="top"><button class="ibtn" data-act="mat-back" aria-label="رجوع">'+ic('back')+'</button><h1>المادة</h1><button class="ibtn" data-act="mat-edit" data-id="'+n.id+'" aria-label="تعديل">'+ic('pencil')+'</button></div>';
+  h+='<div class="matmeta"><span>'+esc(notePath(n))+'</span><span>· '+nA(wordCount(n.body))+' كلمة</span></div>';
+  h+='<h2 style="margin:4px 0 10px;font-size:1.18rem" dir="auto">'+esc(n.title)+'</h2>';
+  h+='<div class="doc">'+richText(n.body)+'</div>';
+  h+='<div class="g2" style="margin-top:var(--s2)"><button class="btn" data-act="mat-edit" data-id="'+n.id+'">تعديل المادة</button>'+(n.topicId?'<button class="btn pri" data-act="sec" data-kind="topic" data-id="'+n.topicId+'">أسئلة الموضوع</button>':'<button class="btn" data-act="tab" data-t="mat">كل المادة</button>')+'</div>';
+  if(n.topicId)h+='<button class="btn dng" style="margin-top:8px" data-act="mat-del" data-id="'+n.id+'">حذف المادة</button>';
+  return h;
+};
+V.matedit=function(){
+  const cs=DB.courses;
+  if(!cs.length)return '<h1>مادة جديدة</h1><div class="card mut">أنشئ مادة أولًا من الرئيسية.</div>';
+  const f=mat.edit||(mat.edit={id:null,courseId:defaultCourse(),chName:'',tpName:'',title:'',body:'',orig:''});
+  if(!f.courseId||!ix().course[f.courseId])f.courseId=cs[0].id;
+  const chs=DB.chapters.filter(c=>c.courseId===f.courseId),tps=DB.topics.filter(t=>chs.some(c=>c.id===t.chapterId));
+  let h='<div class="top"><button class="ibtn" data-act="mat-cancel" aria-label="رجوع">'+ic('back')+'</button><h1>'+(f.id?'تعديل المادة':'مادة جديدة')+'</h1></div><div class="card">';
+  h+='<label>المادة</label><select id="mat-course" data-mat="course">'+cs.map(c=>'<option value="'+c.id+'" '+(c.id===f.courseId?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select>';
+  h+='<label>الفصل</label><input id="mat-ch" list="mat-dl-ch" value="'+esc(f.chName)+'" placeholder="الفصل الأول" dir="auto"><datalist id="mat-dl-ch">'+chs.map(c=>'<option value="'+esc(c.name)+'">').join('')+'</datalist>';
+  h+='<label>الموضوع (اختياري)</label><input id="mat-tp" list="mat-dl-tp" value="'+esc(f.tpName)+'" placeholder="اتركه فارغًا لمادة الفصل" dir="auto"><datalist id="mat-dl-tp">'+tps.map(t=>'<option value="'+esc(t.name)+'">').join('')+'</datalist>';
+  h+='<label>العنوان</label><input id="mat-title" value="'+esc(f.title)+'" placeholder="مثال: ملخص الفصل الأول" dir="auto">';
+  h+='<label>النص</label><textarea id="mat-body" dir="auto" style="min-height:280px" placeholder="الصق ملخص الفصل هنا…">'+esc(f.body)+'</textarea>';
+  h+='<label>أو افتح ملفًا نصيًا (.txt / .md)</label><input type="file" accept=".txt,.md,text/plain,text/markdown" data-file="mat">';
+  h+='<details><summary>تنسيق بسيط</summary><div class="mut">سطر فارغ = فقرة جديدة · «#» أو «##» = عنوان · «-» = نقطة · «1.» = ترقيم · «**نص**» = عريض. النص يُحفظ كما هو.</div></details>';
+  h+='</div><div style="height:64px"></div><div class="stickybar"><button class="btn pri" data-act="mat-save">حفظ المادة</button>'+(f.id?'<button class="btn dng" style="flex:none;width:auto;padding:0 16px" data-act="mat-del" data-id="'+f.id+'">حذف</button>':'')+'</div>';
+  return h;
+};
 
 /* ---- import ---- */
 const SAMPLE='# الفصل الأول\n## الموضوع أ\nما عاصمة مصر؟\nأ) الإسكندرية\nب) القاهرة *\nج) أسوان\nد) الجيزة\nشرح: سطر واحد يفسّر الإجابة\n\nص/خ: خط الاستواء هو خط العرض صفر => صح\nفراغ: يقع نهر النيل في قارة ____ => أفريقيا | آسيا | أوروبا\nتعريف: GIS => نظام لجمع البيانات المكانية وتحليلها\nكلمة مفتاحية: إذا ورد «الأكبر مساحة» => روسيا';
@@ -558,14 +744,15 @@ V.set=function(){
   h+='<h2>النسخ الاحتياطي</h2><div class="card"><div class="mut" style="margin-bottom:8px">البيانات محفوظة على هاتفك فقط. نسخة تلقائية داخلية يوميًا (آخر '+nA(6)+')'+(S.lastExport?' · آخر ملف خارجي: '+rel(dayOf(S.lastExport)):' · لم تحفظ ملفًا خارجيًا بعد')+'.</div>';
   h+='<button class="btn pri" data-act="exp-json">حفظ نسخة كاملة (ملف)</button><div style="height:8px"></div><button class="btn" data-act="share-json">إرسالها (Drive / واتساب…)</button><div style="height:8px"></div><button class="btn" data-act="exp-txt">تصدير الأسئلة كنص قابل للاستيراد</button><div style="height:8px"></div><button class="btn" data-act="restore-list">استرجاع من نسخة داخلية</button>';
   h+='<label style="margin-top:12px">استيراد ملف نسخة احتياطية (.json)</label><input type="file" accept=".json,application/json" data-file="json"></div>';
-  h+='<div class="card mut">الإصدار: المرحلة ١ · '+nA(DB.items.length)+' سؤال · '+nA(DB.attempts.length)+' محاولة محفوظة</div>';
+  h+='<div class="card mut">الإصدار: المرحلة ٣ · '+nA(DB.items.length)+' سؤال · '+nA(DB.notes.length)+' مادة · '+nA(DB.attempts.length)+' محاولة محفوظة</div>';
   return h;
 };
 
 /* ====================== RENDER ====================== */
 function navH(){
-  const T=[['home','الرئيسية','home'],['lib','المكتبة','book'],['prog','التقدم','chart'],['set','الإعدادات','set']];
-  return '<nav>'+T.map(x=>'<button class="'+((ui.tab===x[0]||(ui.tab==='import'&&x[0]==='lib'))?'on':'')+'" data-act="tab" data-t="'+x[0]+'">'+ic(x[2],22)+'<span>'+x[1]+'</span></button>').join('')+'</nav>';
+  const T=[['home','الرئيسية','home'],['lib','المكتبة','book'],['mat','المادة','doc'],['prog','التقدم','chart'],['set','الإعدادات','set']];
+  const on=x=>ui.tab===x||(ui.tab==='import'&&x==='lib')||((ui.tab==='read'||ui.tab==='matedit')&&x==='mat');
+  return '<nav>'+T.map(x=>'<button class="'+(on(x[0])?'on':'')+'" data-act="tab" data-t="'+x[0]+'">'+ic(x[2],22)+'<span>'+x[1]+'</span></button>').join('')+'</nav>';
 }
 function render(keep){
   const y=window.scrollY;
@@ -702,7 +889,9 @@ A.start=d=>{const sc=ui.course==='all'?{}:{course:ui.course};startSession(sc,d.m
 A.sec=d=>{
   const sc={};sc[d.kind]=d.id;const its=scopeItems(sc);
   mctx.sc=sc;
-  openModal('<h2>ابدأ الدراسة</h2><p class="mut">'+nA(its.filter(dueNow).length)+' مستحق · '+nA(its.filter(isNew).length)+' جديد في هذا القسم</p><label class="chk"><input type="checkbox" id="sec-mix"> امزج الأسئلة مع بعضها (اتركه مطفأً عند أول تعلّم للقسم)</label><button class="btn pri" data-act="sec-go">ابدأ</button><button class="btn" data-act="mclose">إلغاء</button>');
+  const mats=d.kind==='topic'?DB.notes.filter(n=>n.topicId===d.id):DB.notes.filter(n=>!n.topicId&&n.chapterId===d.id);
+  const mlink=mats.length?'<button class="btn" data-act="read-note" data-id="'+mats[0].id+'">'+ic('doc',17)+' اقرأ المادة أولًا</button>':'';
+  openModal('<h2>ابدأ الدراسة</h2><p class="mut">'+nA(its.filter(dueNow).length)+' مستحق · '+nA(its.filter(isNew).length)+' جديد في هذا القسم</p><label class="chk"><input type="checkbox" id="sec-mix"> امزج الأسئلة مع بعضها (اتركه مطفأً عند أول تعلّم للقسم)</label><button class="btn pri" data-act="sec-go">ابدأ</button>'+mlink+'<button class="btn" data-act="mclose">إلغاء</button>');
 };
 A['sec-go']=()=>{const mix=$('#sec-mix').checked;const sc=mctx.sc;closeModal();startSession(sc,'section',mix)};
 A['set-new']=d=>{DB.settings.newPerDay=+d.n;scheduleSave();render(true)};
@@ -738,6 +927,10 @@ function ensureChapter(cid,name){let c=DB.chapters.find(x=>x.courseId===cid&&nor
 function ensureTopic(chid,name){let t=DB.topics.find(x=>x.chapterId===chid&&norm(x.name)===norm(name));if(!t){t={id:uid(),chapterId:chid,name};DB.topics.push(t);IX=null}return t}
 A.more=d=>{
   mctx.k=d.kind;mctx.id=d.id;
+  if(d.kind==='note'){
+    const n=DB.notes.find(x=>x.id===d.id);
+    openModal('<h2>'+esc(n?n.title:'المادة')+'</h2><div class="mut" style="margin-top:-4px">'+esc(n?notePath(n):'')+'</div><button class="btn pri" data-act="read-note" data-id="'+d.id+'">اقرأ</button><button class="btn" data-act="mat-edit" data-id="'+d.id+'">تعديل المادة</button><button class="btn dng" data-act="mat-del" data-id="'+d.id+'">حذف</button><button class="btn" data-act="mclose">إغلاق</button>');return;
+  }
   openModal('<h2>خيارات</h2><button class="btn" data-act="ren">إعادة تسمية</button>'+(d.kind==='course'?'<button class="btn" data-act="edit-course" data-id="'+d.id+'">موعد الامتحان واللون</button>':'')+'<button class="btn" data-act="mv" data-dir="-1">▲ تحريك للأعلى</button><button class="btn" data-act="mv" data-dir="1">▼ تحريك للأسفل</button><button class="btn dng" data-act="del">حذف</button><button class="btn" data-act="mclose">إغلاق</button>');
 };
 const arrOf=k=>k==='course'?DB.courses:k==='chapter'?DB.chapters:DB.topics;
@@ -752,11 +945,12 @@ A.mv=d=>{
 A.del=()=>{
   const k=mctx.k,id=mctx.id,o=ix()[k][id];
   const sc={};sc[k]=id;const n=scopeItems(sc).length;
+  const nm=k==='course'?DB.notes.filter(x=>x.courseId===id).length:k==='chapter'?DB.notes.filter(x=>x.chapterId===id).length:0;
   closeModal();
-  confirmBox('سيُحذف «'+esc(o.name)+'» مع كل ما بداخله ('+nA(n)+' سؤال). سجل محاولاتك يبقى محفوظًا.','حذف',()=>{
-    if(k==='course'){const ch=DB.chapters.filter(x=>x.courseId===id).map(x=>x.id);DB.items=DB.items.filter(i=>i.courseId!==id);DB.topics=DB.topics.filter(t=>!ch.includes(t.chapterId));DB.chapters=DB.chapters.filter(x=>x.courseId!==id);DB.courses=DB.courses.filter(x=>x.id!==id);if(ui.course===id)ui.course=null;lib.lvl='courses'}
-    else if(k==='chapter'){const tp=DB.topics.filter(t=>t.chapterId===id).map(t=>t.id);DB.items=DB.items.filter(i=>i.chapterId!==id);DB.topics=DB.topics.filter(t=>t.chapterId!==id);DB.chapters=DB.chapters.filter(x=>x.id!==id)}
-    else{DB.items=DB.items.filter(i=>i.topicId!==id);DB.topics=DB.topics.filter(t=>t.id!==id)}
+  confirmBox('سيُحذف «'+esc(o.name)+'» مع كل ما بداخله ('+nA(n)+' سؤال'+(nm?' و '+nA(nm)+' مادة':'')+'). سجل محاولاتك يبقى محفوظًا.','حذف',()=>{
+    if(k==='course'){const ch=DB.chapters.filter(x=>x.courseId===id).map(x=>x.id);DB.items=DB.items.filter(i=>i.courseId!==id);DB.topics=DB.topics.filter(t=>!ch.includes(t.chapterId));DB.chapters=DB.chapters.filter(x=>x.courseId!==id);DB.notes=DB.notes.filter(x=>x.courseId!==id);DB.courses=DB.courses.filter(x=>x.id!==id);if(ui.course===id)ui.course=null;lib.lvl='courses'}
+    else if(k==='chapter'){const tp=DB.topics.filter(t=>t.chapterId===id).map(t=>t.id);DB.items=DB.items.filter(i=>i.chapterId!==id);DB.topics=DB.topics.filter(t=>t.chapterId!==id);DB.chapters=DB.chapters.filter(x=>x.id!==id);DB.notes=DB.notes.filter(x=>x.chapterId!==id)}
+    else{DB.items=DB.items.filter(i=>i.topicId!==id);DB.topics=DB.topics.filter(t=>t.id!==id);DB.notes.forEach(x=>{if(x.topicId===id)x.topicId=null})}
     touch();render(true);
   },true);
 };
@@ -859,6 +1053,10 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='libq'){lib.q=t.value;$('#libres').innerHTML=libBody();return}
+  if(t.id==='mat-body'&&mat.edit){mat.edit.body=t.value;return}
+  if(t.id==='mat-title'&&mat.edit){mat.edit.title=t.value;return}
+  if(t.id==='mat-ch'&&mat.edit){mat.edit.chName=t.value;return}
+  if(t.id==='mat-tp'&&mat.edit){mat.edit.tpName=t.value;return}
   if(t.dataset.imp){const k=t.dataset.imp;if(k==='both')imp.both=t.checked;else if(k!=='course')imp[k]=t.value;return}
   if(t.dataset.set){const k=t.dataset.set,S=DB.settings;
     if(t.type==='checkbox')S[k]=t.checked;else if(k==='theme')S[k]=t.value;else S[k]=+t.value;
@@ -869,12 +1067,14 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.imp==='course'){imp.course=t.value;imp.chapter='';imp.topic='';imp.res=null;render(true)}
+  if(t.dataset.mat==='course'&&mat.edit){mat.edit.courseId=t.value;mat.edit.chName='';mat.edit.tpName='';render(true);return}
   if(t.dataset.file){
     const f=t.files[0];if(!f)return;
     const rd=new FileReader();
     rd.onload=()=>{
       const txt=String(rd.result);
       if(t.dataset.file==='txt'){imp.text=txt;imp.res=null;render(true);toast('تم تحميل الملف')}
+      else if(t.dataset.file==='mat'&&mat.edit){mat.edit.body=txt;render(true);toast('تم تحميل الملف — احفظ المادة')}
       else{try{restoreObj(JSON.parse(txt),'الملف')}catch(_){toast('الملف ليس نسخة صالحة')}}
     };
     rd.readAsText(f);
@@ -882,6 +1082,401 @@ document.addEventListener('change',e=>{
 });
 window.addEventListener('pagehide',()=>{persist()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+
+/* ====================== PHASE 2 — REVIEW MODES ====================== */
+Object.assign(IC,{
+  cards:'M7 8h9a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3zM6 5h11a2 2 0 0 1 2 2',
+  recite:'M12 4a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3zM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3',
+  drill:'M13 3L5 13h6l-1 8 8-10h-6l1-8z'
+});
+let P=null;
+const PLAY_TITLE={cards:'بطاقات',recite:'تسميع',drill:'كلمات مفتاحية'};
+const CARD_LAB={t2d:['المصطلح','التعريف'],d2t:['التعريف','المصطلح'],kw:['إذا ظهرت العبارة','الإجابة'],fill:['أكمل الفراغ','الإجابة'],tf:['صح أم خطأ؟','الإجابة'],mcq:['السؤال','الإجابة']};
+/* Arabic text with the English term pulled out beside it, when the item carries one */
+function splitEn(t){
+  const s=String(t==null?'':t).trim();let ar=s,en='';
+  const p=s.match(/[\(\[]([^\)\]]*[A-Za-z][^\)\]]*)[\)\]]/);
+  if(p&&p[1].trim()){en=p[1].trim();ar=(s.slice(0,p.index)+' '+s.slice(p.index+p[0].length)).replace(/\s{2,}/g,' ').trim()}
+  if(!ar)return{ar:s,en:''};
+  if(!en){
+    const m=ar.match(/^(.*[\u0600-\u06FF])[\s\-–—:،\.]*([A-Za-z][A-Za-z0-9\s\.\-\/'&]{1,})$/);
+    if(m){ar=m[1].trim();en=m[2].trim()}
+  }
+  return{ar:ar||s,en};
+}
+function biText(t){
+  const p=splitEn(t);
+  if(!p.en)return '<span dir="auto">'+esc(p.ar)+'</span>';
+  let ar=p.ar;const m=ar.match(/\s*([»”"'\)\]])\s*$/);
+  if(m)ar=ar.slice(0,m.index)+m[1];
+  return '<span dir="auto">'+esc(ar)+'</span>&nbsp;<span class="en">'+esc(p.en)+'</span>';
+}
+function modesHTML(sc,small){
+  const a=sc.course?' data-course="'+sc.course+'"':'',b=sc.chapter?' data-chapter="'+sc.chapter+'"':'',c=sc.topic?' data-topic="'+sc.topic+'"':'';
+  const t=(m,label,sub,icon)=>'<button class="mtile" data-act="mode" data-m="'+m+'"'+a+b+c+'><span class="mi">'+ic(icon,22)+'</span><b>'+label+'</b>'+(small?'':'<span class="mut">'+sub+'</span>')+'</button>';
+  return '<div class="mgrid'+(small?' sm':'')+'">'+t('cards','بطاقات','اقلب وقيّم','cards')+t('recite','تسميع','فكّر ثم اكشف','recite')+t('drill','مفتاحية','تدريب سريع','drill')+'</div>';
+}
+function pOpen(kind,sc,ids){
+  if(!ids||!ids.length)return;
+  const sess={id:uid(),start:Date.now(),end:Date.now(),n:0,ok:0,course:sc.course||null,mode:kind};
+  DB.sessions.push(sess);
+  P={kind,sc,list:ids.map(id=>({id,rep:0,flip:false,res:null,t0:0})),i:0,sess,started:Date.now(),n:0,ok:0,missed:[],phase:'run',adv:null};
+  document.body.style.overflow='hidden';
+  renderPlay();scheduleSave();
+}
+function playLaunch(kind,sc){
+  if(!DB.items.length){toast('لا توجد أسئلة بعد');return}
+  if(kind==='drill'){
+    const kws=scopeItems(sc).filter(i=>i.type==='kw');
+    if(!kws.length){
+      openModal('<h2>لا كلمات مفتاحية في هذا النطاق</h2><p class="mut">أضفها من الاستيراد بالصيغة: كلمة مفتاحية: إذا ورد «…» => …</p><button class="btn pri" data-act="go-import"'+(sc.course?' data-course="'+sc.course+'"':'')+'>اذهب للاستيراد</button><button class="btn" data-act="mclose">إغلاق</button>');return;
+    }
+    pOpen('drill',sc,shuffle(kws.map(i=>i.id)).slice(0,25));return;
+  }
+  let ids=buildQueue(sc,kind==='cards'?'cards':'normal',DB.settings.interleave);
+  if(!ids.length){
+    ids=scopeItems(sc).slice().sort((a,b)=>recall(a,today())-recall(b,today())||a.ord-b.ord).slice(0,kind==='cards'?20:15).map(i=>i.id);
+    if(ids.length)toast('لا شيء مستحق الآن — جهّزت لك '+nA(ids.length)+' للمراجعة');
+  }
+  if(!ids.length){toast('لا أسئلة في هذا النطاق');return}
+  pOpen(kind,sc,ids);
+}
+function faceOf(it,back){
+  const lab=CARD_LAB[it.type]||['السؤال','الإجابة'];
+  return '<span class="flab">'+lab[back?1:0]+'</span><span class="ftext">'+biText(back?ansText(it):it.q)+'</span>';
+}
+function pHead(){
+  return '<div class="qtop"><button class="ibtn" data-act="pclose" aria-label="إغلاق">'+ic('x')+'</button><span class="mut">'+PLAY_TITLE[P.kind]+'</span></div>';
+}
+function renderPlay(){
+  const el=$('#play');
+  if(!P){el.hidden=true;el.innerHTML='';document.body.style.overflow='';return}
+  el.hidden=false;
+  if(P.phase==='sum'){el.innerHTML=playSum();return}
+  const ent=P.list[P.i],it=ix().item[ent.id];
+  if(!ent.t0)ent.t0=Date.now();
+  const done=ent.res!==null;
+  const G='<div class="grade"><button class="k" data-act="pgrade" data-v="1">عرفتها ✓</button><button class="m" data-act="pgrade" data-v="0">لم أعرفها ✗</button></div>';
+  let body='',tail='',head='';
+  if(P.kind==='cards'){
+    head='<div class="qtop"><button class="ibtn" data-act="pclose" aria-label="إغلاق">'+ic('x')+'</button><span class="kcount" style="flex:1;text-align:center"><span class="ok">عرفت '+nA(P.ok)+'</span> · <span class="bad">فاتت '+nA(P.missed.length)+'</span></span><span class="mut">'+nA(P.i+1)+' من '+nA(P.list.length)+'</span></div>';
+    body='<div class="qbody"><div class="qmeta">'+topicPath(it)+'</div><div class="pmid">'+
+      '<button class="fcard'+(ent.flip?' back':'')+'" data-act="pflip" aria-label="اقلب البطاقة">'+
+      (ent.flip?'<span class="fsub">'+biText(cut(String(it.q),80))+'</span>'+faceOf(it,true):faceOf(it,false)+'<span class="fhint">اضغط للقلب</span>')+'</button>'+
+      (done?'<div class="fb '+(ent.res==='ok'?'ok':'bad')+'"><div class="fbh">'+(ent.res==='ok'?'✓ عرفتها':'✗ لم أعرفها')+'</div></div>':'')+'</div></div>';
+    tail=(ent.flip&&!done?G:'')+
+      '<div class="nav3"><button class="btn" data-act="pprev" '+(P.i===0?'disabled':'')+'>› السابق</button><button class="btn '+(ent.flip?'':'pri')+' w2" data-act="'+(ent.flip?'pnext':'pflip')+'">'+(ent.flip?(P.i===P.list.length-1?'إنهاء':'التالي ‹'):'اقلب البطاقة')+'</button></div>';
+  }else if(P.kind==='recite'){
+    head='<div class="qtop"><button class="ibtn" data-act="pclose" aria-label="إغلاق">'+ic('x')+'</button><span class="kcount" style="flex:1;text-align:center"><span class="ok">عرفت '+nA(P.ok)+'</span> · <span class="bad">فاتت '+nA(P.missed.length)+'</span></span><span class="mut">'+nA(P.i+1)+' من '+nA(P.list.length)+'</span></div>';
+    body='<div class="qbody"><div class="qmeta">'+topicPath(it)+'</div><div class="pmid"><div class="qlab">فكّر في الإجابة ثم اكشفها</div><div class="qtxt" dir="'+dirOf(it.q)+'">'+esc(it.q)+'</div>'+
+      ((ent.flip||done)?'<div class="ansbox">'+biText(ansText(it))+'</div>':'<div class="ansbox" style="background:var(--card);border:2px dashed var(--line);font-weight:400;color:var(--mut)">قلها بصوت عالٍ أو في رأسك، ثم اكشف.</div>')+
+      (done?'<div class="fb '+(ent.res==='ok'?'ok':'bad')+'"><div class="fbh">'+(ent.res==='ok'?'✓ عرفتها':'✗ لم أعرفها')+'</div>'+(ent.rep?'<div class="why">ستعود إليك هذه البطاقة في هذه الجلسة</div>':'')+'</div>':'')+'</div></div>';
+    if(!ent.flip&&!done)tail='<button class="btn pri" data-act="pflip">اكشف الإجابة</button>';
+    else if(!done)tail=G;
+    else tail='<button class="btn pri" data-act="pnext">'+(P.i===P.list.length-1?'إنهاء':'التالي ‹')+'</button>';
+  }else{
+    const tot=P.list.length;
+    head='<div class="qtop"><button class="ibtn" data-act="pclose" aria-label="إغلاق">'+ic('x')+'</button><span class="kcount" style="flex:1;text-align:center"><span class="ok">عرفت '+nA(P.ok)+'</span> · <span class="bad">فاتت '+nA(P.missed.length)+'</span></span><span class="mut">'+nA(P.i+1)+' من '+nA(tot)+'</span></div>';
+    body='<div class="qbody"><div class="kbar"><div class="bar"><i style="width:'+Math.round(P.i/tot*100)+'%"></i></div><span class="mut">'+nA(Math.max(0,tot-P.i-1))+' باقي</span></div><div class="pmid">'+
+      '<div class="kcard"><div class="qlab">إذا ظهرت هذه العبارة فالإجابة:</div><div class="qtxt" style="font-size:1.24rem">'+biText(it.q)+'</div></div>'+
+      (done?'<div class="fb '+(ent.res==='ok'?'ok':'bad')+'" data-act="pnext" style="cursor:pointer"><div class="fbh">'+(ent.res==='ok'?'✓ عرفتها':'✗ فاتتني')+'</div><div style="font-size:1.08rem;font-weight:600;line-height:1.75">'+biText(ansText(it))+'</div><div class="why">اضغط للمتابعة</div></div>':'')+'</div></div>';
+    tail=done?'<button class="btn pri" data-act="pnext">'+(P.i===P.list.length-1?'إنهاء':'التالي ‹')+'</button>':'<div class="grade"><button class="k" data-act="pgrade" data-v="1">عرفتها ✓</button><button class="m" data-act="pgrade" data-v="0">فاتتني ✗</button></div>';
+  }
+  el.innerHTML=head+body+'<div class="qbot">'+tail+'</div>';
+}
+function playSum(){
+  const I=ix(),n=P.list.length,ung=P.list.filter(e=>e.res===null).length;
+  const uniq=[...new Set(P.missed)];
+  let h='<div class="qtop"><span style="padding:8px 12px;font-weight:800">'+PLAY_TITLE[P.kind]+' — انتهى</span></div><div class="qbody">';
+  if(P.kind==='drill')h+='<div class="bigstat">'+nA(P.ok)+'/'+nA(n)+'</div><p class="mut" style="text-align:center">عرفتها '+nA(P.ok)+' · فاتتني '+nA(uniq.length)+'</p>';
+  else h+='<div class="bigstat">'+nA(P.ok)+'/'+nA(P.n)+'</div><p class="mut" style="text-align:center">'+(P.n?nA(Math.round(P.ok/P.n*100))+'٪ في هذه الجلسة':'لا تقييمات بعد')+(ung?' · '+nA(ung)+' بلا تقييم':'')+'</p>';
+  if(uniq.length){
+    h+='<div class="card" style="padding:12px 14px"><b>دفعة المراجعة ('+nA(uniq.length)+')</b><div class="mut">'+(P.kind==='drill'?'العبارات التي فاتتك':'الأسئلة التي لم تعرفها')+'</div></div>';
+    h+='<div class="revlist">'+uniq.map(id=>{const it=I.item[id];return it?'<div class="card"><div dir="auto" style="font-weight:600">'+esc(cut(String(it.q),90))+'</div><div class="mut">الإجابة: '+esc(cut(String(ansText(it)),110))+'</div></div>':''}).join('')+'</div>';
+  }
+  h+='</div><div class="qbot">'+(uniq.length?'<button class="btn pri" data-act="pagain">'+(P.kind==='drill'?'أعد ما فاتك ('+nA(uniq.length)+')':'راجع الأخطاء الآن ('+nA(uniq.length)+')')+'</button><div style="height:8px"></div>':'')+'<button class="btn '+(uniq.length?'':'pri')+'" data-act="pexit">إنهاء</button></div>';
+  return h;
+}
+function pGrade(ok){
+  if(!P||P.phase!=='run')return;
+  const ent=P.list[P.i],it=ix().item[ent.id];if(!it||ent.res!==null)return;
+  const first=ent.rep===0;
+  DB.attempts.push({time:Date.now(),item:it.id,ok,kind:first?'first':'retry',chosen:ok?'عرفتها':'لم أعرفها',ms:Date.now()-(ent.t0||Date.now()),m:P.kind});
+  review(it,ok?3:1,first);
+  ent.res=ok?'ok':'bad';ent.flip=true;ent.t0=Date.now();
+  P.n++;if(ok)P.ok++;
+  if(!ok){
+    if(P.missed.indexOf(it.id)<0)P.missed.push(it.id);
+    if(P.kind==='recite'&&ent.rep<1){
+      const at=Math.min(P.list.length,P.i+1+Math.min(3,Math.max(0,P.list.length-P.i-1)));
+      P.list.splice(at,0,{id:ent.id,rep:1,flip:false,res:null,t0:0});
+    }
+  }
+  P.sess.n=P.n;P.sess.ok=P.ok;P.sess.end=Date.now();
+  scheduleSave();
+  clearTimeout(P.adv);
+  if(P.kind==='drill'){renderPlay();P.adv=setTimeout(()=>{if(P&&P.phase==='run')pNext()},1800)}
+  else renderPlay();
+}
+function pNext(){
+  if(!P)return;clearTimeout(P.adv);P.adv=null;
+  if(P.i<P.list.length-1){P.i++;renderPlay();const b=$('#play .qbody');if(b)b.scrollTop=0}
+  else{P.phase='sum';persist();renderPlay()}
+}
+A.mode=d=>{
+  const sc={};
+  if(d.course)sc.course=d.course;
+  if(d.chapter)sc.chapter=d.chapter;
+  if(d.topic)sc.topic=d.topic;
+  if(!d.course&&!d.chapter&&!d.topic&&ui.course&&ui.course!=='all')sc.course=ui.course;
+  playLaunch(d.m,sc);
+};
+A.pflip=()=>{if(!P||P.phase!=='run')return;const e=P.list[P.i];if(e.res!==null)return;e.flip=true;renderPlay()};
+A.pgrade=d=>pGrade(d.v==='1');
+A.pnext=()=>pNext();
+A.pprev=()=>{if(!P)return;clearTimeout(P.adv);if(P.i>0){P.i--;renderPlay()}};
+A.pclose=()=>{if(!P)return;clearTimeout(P.adv);const n=P.n;P=null;persist();renderPlay();if(n)toast('حُفظت '+nA(n)+' مراجعة')};
+A.pexit=()=>{if(!P)return;clearTimeout(P.adv);P=null;persist();renderPlay();render(true)};
+A.pagain=()=>{if(!P)return;const ids=[...new Set(P.missed)],sc=P.sc,kind=P.kind;P=null;renderPlay();if(ids.length)pOpen(kind,sc,ids)};
+
+/* ====================== PHASE 3 — EXAM SIMULATION ====================== */
+let EX=null,exTimer=null;
+const exFmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),m=Math.floor(s/60),r=s%60;return (m<10?'0':'')+m+':'+(r<10?'0':'')+r};
+function examEntries(cid,n){
+  const all=DB.items.filter(i=>i.courseId===cid),byCh={};
+  all.forEach(i=>{(byCh[i.chapterId]=byCh[i.chapterId]||[]).push(i)});
+  const chs=shuffle(Object.keys(byCh));Object.values(byCh).forEach(shuffle);
+  const cap=Math.min(all.length,n*3),pool=[];
+  while(pool.length<cap&&chs.some(c=>byCh[c].length)){
+    for(const c of chs){const it=byCh[c].shift();if(it)pool.push(it);if(pool.length>=cap)break}
+  }
+  const out=[];
+  for(const it of pool){
+    if(out.length>=n)break;
+    const e={id:it.id,chosen:null};
+    if(it.type==='tf')e.mode='tf';
+    else{const ch=choicesFor(it);if(!ch)continue;e.mode='mc';e.opts=ch.opts;e.ans=ch.ans}
+    out.push(e);
+  }
+  const I=ix(),rem=out.slice(),mix=[];
+  while(rem.length){
+    const last=mix.length?I.item[mix[mix.length-1].id]:null;
+    let k=last?rem.findIndex(e=>I.item[e.id].chapterId!==last.chapterId):0;
+    if(k<0)k=0;mix.push(rem.splice(k,1)[0]);
+  }
+  return mix;
+}
+function startExam(cid,n,mins){
+  const qs=examEntries(cid,n);
+  if(!qs.length){toast('لا أسئلة كافية لهذه المحاكاة');return}
+  const rec={id:uid(),course:cid,start:Date.now(),deadline:Date.now()+mins*60000,mins,n:qs.length,qs,done:false};
+  DB.exams.forEach(e=>{if(!e.done){e.done=true;e.abandoned=true}});
+  DB.exams.push(rec);if(DB.exams.length>25)DB.exams=DB.exams.slice(-25);
+  DB.settings.examN=n;DB.settings.examMin=mins;
+  EX={rec,i:0,phase:'q'};
+  document.body.style.overflow='hidden';
+  startExTimer();renderExam();scheduleSave();
+}
+function startExTimer(){
+  clearInterval(exTimer);
+  exTimer=setInterval(()=>{
+    if(!EX||EX.phase!=='q'){clearInterval(exTimer);return}
+    const left=EX.rec.deadline-Date.now();
+    if(left<=0){submitExam(true);return}
+    const el=document.querySelector('[data-ex-clock]');
+    if(el){el.textContent=nA(exFmt(left));el.classList.toggle('warn',left<60000)}
+  },1000);
+}
+function renderExam(){
+  const el=$('#exam');
+  if(!EX){el.hidden=true;el.innerHTML='';document.body.style.overflow='';clearInterval(exTimer);return}
+  el.hidden=false;
+  if(EX.phase==='report'){el.innerHTML=examReport();return}
+  const rec=EX.rec,I=ix();
+  if(EX.i>=rec.qs.length)EX.i=rec.qs.length-1;
+  const e=rec.qs[EX.i],it=I.item[e.id];
+  if(!it){submitExam(false);return}
+  const done=rec.qs.filter(x=>x.chosen!==null).length;
+  const lab={mcq:'اختر الإجابة الصحيحة',tf:'صح أم خطأ؟',fill:'أكمل الفراغ',t2d:'عرّف هذا المصطلح',d2t:'ما المصطلح الذي يوافق هذا التعريف؟',kw:'إذا ظهرت هذه العبارة فالإجابة:'}[it.type]||'اختر الإجابة الصحيحة';
+  let b='<div class="qmeta">'+topicPath(it)+'</div><div class="qlab">'+lab+'</div><div class="qtxt" dir="'+dirOf(it.q)+'">'+esc(it.q)+'</div>';
+  if(e.mode==='mc'){
+    b+=e.opts.map((o,k)=>'<button class="opt '+(e.chosen===k?'sel':'')+'" data-act="ex-pick" data-i="'+k+'"><span class="L">'+'ABCD'[k]+'</span><span class="t" dir="'+dirOf(o)+'">'+esc(o)+'</span></button>').join('');
+  }else{
+    b+='<div class="tf2" style="margin-bottom:8px"><button class="opt '+(e.chosen===1?'sel':'')+'" style="justify-content:center" data-act="ex-pick" data-i="1">صح</button><button class="opt '+(e.chosen===0?'sel':'')+'" style="justify-content:center" data-act="ex-pick" data-i="0">خطأ</button></div>';
+  }
+  const last=EX.i===rec.qs.length-1,left=rec.deadline-Date.now();
+  const head='<div class="qtop"><button class="ibtn" data-act="ex-close" aria-label="إغلاق">'+ic('x')+'</button><span class="eprog">سؤال '+nA(EX.i+1)+' من '+nA(rec.qs.length)+' · أُجيب '+nA(done)+'</span><span class="etime'+(left<60000?' warn':'')+'" data-ex-clock>'+nA(exFmt(left))+'</span></div>';
+  const foot='<div class="nav3"><button class="btn" data-act="ex-prev" '+(EX.i===0?'disabled':'')+'>› السابق</button><button class="btn" data-act="ex-map">الأسئلة</button><button class="btn pri w2" data-act="'+(last?'ex-submit':'ex-next')+'">'+(last?'تسليم':'التالي ‹')+'</button></div>';
+  el.innerHTML=head+'<div class="qbody" id="exbody">'+b+'</div><div class="qbot">'+foot+'</div>';
+}
+const exRight=(e,it)=>e.chosen!==null&&(e.mode==='tf'?(e.chosen===1)===!!it.ans:e.chosen===e.ans);
+function submitExam(auto){
+  if(!EX||EX.rec.done)return;
+  clearInterval(exTimer);
+  const rec=EX.rec,I=ix(),now=Date.now();
+  let ok=0,answered=0;const byCh={};
+  for(const e of rec.qs){
+    const it=I.item[e.id];if(!it)continue;
+    const right=exRight(e,it);
+    if(e.chosen!==null)answered++;
+    if(right)ok++;
+    const g=byCh[it.chapterId]||(byCh[it.chapterId]={n:0,ok:0});
+    g.n++;if(right)g.ok++;
+    if(e.chosen!==null)DB.attempts.push({time:now,item:it.id,ok:right,kind:'exam',chosen:e.mode==='tf'?(e.chosen?'صح':'خطأ'):(e.opts[e.chosen]||''),ms:0,m:'exam'});
+  }
+  rec.done=true;rec.end=now;rec.ok=ok;rec.answered=answered;rec.byCh=byCh;
+  EX.phase='report';
+  persist();renderExam();
+  if(auto)toast('انتهى الوقت — سُلّمت المحاكاة');
+}
+function examReport(){
+  const rec=EX.rec,I=ix();
+  const tot=rec.qs.length,ok=rec.ok||0,pct=tot?Math.round(ok/tot*100):0;
+  const used=Math.max(0,Math.min(rec.deadline,(rec.end||Date.now()))-rec.start);
+  const wrong=rec.qs.filter(e=>{const it=I.item[e.id];return it&&!exRight(e,it)});
+  let h='<div class="qtop"><span style="padding:8px 12px;font-weight:800">نتيجة المحاكاة</span><button class="ibtn" style="margin-inline-start:auto" data-act="ex-done" aria-label="إغلاق">'+ic('x')+'</button></div><div class="qbody">';
+  h+='<div class="bigstat">'+nA(pct)+'٪</div><p class="mut" style="text-align:center">'+nA(ok)+' صحيحة من '+nA(tot)+' · الوقت '+nA(exFmt(used))+(rec.answered<tot?' · '+nA(tot-rec.answered)+' بلا إجابة':'')+'</p>';
+  h+='<div class="card"><div class="mut" style="margin-bottom:10px;font-weight:700">حسب الفصل</div>';
+  for(const chId of Object.keys(rec.byCh||{})){
+    const g=rec.byCh[chId],nm=(I.chapter[chId]||{}).name||'—';
+    h+='<div class="chrow"><span class="nm" dir="auto">'+esc(nm)+'</span><span class="bar"><i style="width:'+Math.round(g.ok/g.n*100)+'%"></i></span><span class="vv">'+nA(g.ok)+'/'+nA(g.n)+'</span></div>';
+  }
+  h+='</div>';
+  if(wrong.length){
+    h+='<h2>الأخطاء ('+nA(wrong.length)+')</h2>';
+    h+=wrong.map(e=>{
+      const it=I.item[e.id],corr=ansText(it);
+      const mine=e.chosen===null?'لم تُجب':e.mode==='tf'?(e.chosen?'صح':'خطأ'):(e.opts[e.chosen]||'');
+      return '<div class="wrongcard"><div class="qq" dir="'+dirOf(it.q)+'">'+esc(it.q)+'</div><div class="aa">الصحيح: <b dir="auto">'+esc(corr)+'</b></div>'+(e.chosen!==null?'<div class="aa">اخترت: <em dir="auto">'+esc(mine)+'</em></div>':'')+'</div>';
+    }).join('');
+  }else h+='<div class="card"><b>بلا أخطاء</b><p class="mut">كل الأسئلة صحيحة.</p></div>';
+  h+='</div><div class="qbot">'+(wrong.length?'<button class="btn pri" data-act="ex-review">راجع الأخطاء الآن ('+nA(wrong.length)+')</button><div style="height:8px"></div>':'')+'<button class="btn '+(wrong.length?'':'pri')+'" data-act="ex-done">إنهاء</button></div>';
+  return h;
+}
+Object.assign(A,{
+  'exam-setup':d=>{
+    const cid=(d.course&&ix().course[d.course])?d.course:(ui.course&&ui.course!=='all'&&ix().course[ui.course]?ui.course:defaultCourse());
+    if(!cid||!ix().course[cid]){toast('أنشئ مادة أولًا');return}
+    const pool=DB.items.filter(i=>i.courseId===cid).length;
+    if(!pool){toast('لا أسئلة في هذه المادة بعد');return}
+    const S=DB.settings;
+    const ns=[10,15,20,25,30,40,50].filter(x=>x<pool);ns.push(pool);
+    const dn=ns.includes(S.examN)?S.examN:ns[Math.min(ns.length-1,2)];
+    const mins=[10,15,20,30,45,60,90];
+    const dm=S.examMin&&mins.includes(S.examMin)?S.examMin:0;
+    openModal('<h2>محاكاة امتحان</h2><p class="mut" style="margin-top:-4px">أسئلة من كل فصول المادة ممزوجة، بلا تصحيح حتى التسليم، ثم تقرير مفصّل.</p>'+
+      (DB.courses.length>1?'<label>المادة</label><select id="ex-course">'+DB.courses.map(c=>'<option value="'+c.id+'" '+(c.id===cid?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select>':'')+
+      '<label>عدد الأسئلة <span class="mut">(المتاح '+nA(pool)+')</span></label><select id="ex-n">'+ns.map(x=>'<option value="'+x+'" '+(x===dn?'selected':'')+'>'+nA(x)+' سؤالًا</option>').join('')+'</select>'+
+      '<label>المدة</label><select id="ex-min"><option value="0" '+(dm===0?'selected':'')+'>تلقائي حسب عدد الأسئلة</option>'+mins.map(x=>'<option value="'+x+'" '+(x===dm?'selected':'')+'>'+nA(x)+' دقيقة</option>').join('')+'</select>'+
+      '<button class="btn pri" data-act="ex-go">ابدأ المحاكاة</button><button class="btn" data-act="mclose">إلغاء</button>');
+  },
+  'ex-go':()=>{
+    const cn=$('#ex-course'),n=$('#ex-n'),mn=$('#ex-min');
+    const cid=cn?cn.value:(ui.course&&ui.course!=='all'?ui.course:defaultCourse());
+    const num=+n.value,lim=+mn.value;
+    const mins=lim>0?lim:Math.max(5,Math.round(num*1.2));
+    closeModal();startExam(cid,num,mins);
+  },
+  'ex-resume':()=>{
+    const pend=DB.exams.filter(e=>!e.done).sort((a,b)=>b.start-a.start)[0];
+    if(!pend){toast('لا محاكاة معلّقة');return}
+    if(Date.now()>=pend.deadline){EX={rec:pend,i:0,phase:'q'};submitExam(true);return}
+    EX={rec:pend,i:Math.max(0,pend.qs.findIndex(e=>e.chosen===null)),phase:'q'};
+    document.body.style.overflow='hidden';startExTimer();renderExam();
+  },
+  'ex-pick':d=>{if(!EX||EX.phase!=='q')return;const e=EX.rec.qs[EX.i];e.chosen=+d.i;renderExam();scheduleSave()},
+  'ex-next':()=>{if(!EX)return;if(EX.i<EX.rec.qs.length-1){EX.i++;renderExam();const b=$('#exbody');if(b)b.scrollTop=0}},
+  'ex-prev':()=>{if(!EX)return;if(EX.i>0){EX.i--;renderExam();const b=$('#exbody');if(b)b.scrollTop=0}},
+  'ex-map':()=>{
+    if(!EX||EX.phase!=='q')return;
+    const qs=EX.rec.qs;
+    openModal('<h2>الأسئلة</h2><div class="mut">الممتلئ أُجيب عنه.</div><div class="qgrid">'+qs.map((e,k)=>'<button class="'+(e.chosen!==null?'an ':'')+(k===EX.i?'cur':'')+'" data-act="ex-jump" data-i="'+k+'">'+nA(k+1)+'</button>').join('')+'</div><button class="btn" data-act="mclose">إغلاق</button>');
+  },
+  'ex-jump':d=>{if(!EX)return;EX.i=+d.i;closeModal();renderExam()},
+  'ex-submit':()=>{
+    if(!EX||EX.phase!=='q')return;
+    const un=EX.rec.qs.filter(e=>e.chosen===null).length;
+    if(un){openModal('<h2>تسليم المحاكاة؟</h2><p>بقي '+nA(un)+' سؤالًا بلا إجابة وستُحسب خطأ.</p><button class="btn pri" data-act="ex-do-submit">سلّم الآن</button><button class="btn" data-act="mclose">تابع</button>');return}
+    submitExam(false);
+  },
+  'ex-do-submit':()=>{closeModal();submitExam(false)},
+  'ex-close':()=>{
+    if(!EX)return;
+    if(EX.phase==='report'){A['ex-done']();return}
+    openModal('<h2>إيقاف المحاكاة؟</h2><p class="mut">الوقت يستمر في العدّ إن خرجت.</p><button class="btn" data-act="ex-hide">احفظ واخرج (أكملها لاحقًا)</button><button class="btn" data-act="ex-do-submit">سلّم الآن</button><button class="btn" data-act="mclose">تابع</button>');
+  },
+  'ex-hide':()=>{closeModal();EX=null;persist();renderExam();toast('محفوظة — تقدر تكملها من الرئيسية')},
+  'ex-done':()=>{EX=null;persist();renderExam();render(true)},
+  'ex-review':()=>{
+    if(!EX)return;
+    const I=ix(),ids=EX.rec.qs.filter(e=>{const it=I.item[e.id];return it&&!exRight(e,it)}).map(e=>e.id);
+    const sc={course:EX.rec.course};
+    EX=null;persist();renderExam();
+    if(ids.length)pOpen('recite',sc,ids);
+  },
+  /* ---- reading material ---- */
+  'mat-new':d=>{
+    const ch=d&&d.chapter?ix().chapter[d.chapter]:null,tp=d&&d.topic?ix().topic[d.topic]:null;
+    const cid=ch?ch.courseId:(tp?ix().chapter[tp.chapterId].courseId:(ui.course&&ui.course!=='all'?ui.course:defaultCourse()));
+    if(!cid||!ix().course[cid]){toast('أنشئ مادة أولًا');return}
+    mat.edit={id:null,courseId:cid,chName:ch?ch.name:'',tpName:tp?tp.name:'',title:'',body:'',orig:''};
+    ui.tab='matedit';render();
+  },
+  'mat-edit':d=>{
+    const n=DB.notes.find(x=>x.id===d.id);if(!n)return;
+    const I=ix();
+    mat.edit={id:n.id,courseId:n.courseId,chName:(I.chapter[n.chapterId]||{}).name||'',tpName:n.topicId?((I.topic[n.topicId]||{}).name||''):'',title:n.title,body:n.body,orig:n.body};
+    ui.tab='matedit';render();
+  },
+  'mat-cancel':()=>{
+    const f=mat.edit,go=()=>{mat.edit=null;ui.tab=mat.read?'read':'mat';render()};
+    if(f&&(f.body||'').trim()&&f.body!==(f.orig||'')){confirmBox('تخرج بدون حفظ المادة؟','اخرج',go,true);return}
+    go();
+  },
+  'mat-save':()=>{
+    const f=mat.edit;if(!f)return;
+    const body=$('#mat-body').value,title=$('#mat-title').value.trim(),chn=$('#mat-ch').value.trim(),tpn=$('#mat-tp').value.trim(),cid=$('#mat-course').value;
+    if(!body.trim()){toast('الصق نص المادة أولًا');return}
+    if(!ix().course[cid]){toast('اختر المادة');return}
+    const ch=ensureChapter(cid,chn||'الفصل الأول');
+    const tp=tpn?ensureTopic(ch.id,tpn):null;
+    const now=Date.now(),ttl=title||tpn||chn||'مادة';
+    let n=f.id?DB.notes.find(x=>x.id===f.id):null;
+    if(n)Object.assign(n,{courseId:cid,chapterId:ch.id,topicId:tp?tp.id:null,title:ttl,body,updated:now});
+    else{n={id:uid(),courseId:cid,chapterId:ch.id,topicId:tp?tp.id:null,title:ttl,body,created:now,updated:now,ord:DB.seq++};DB.notes.push(n)}
+    touch();mat.edit=null;mat.read=n.id;mat.from={tab:'mat'};ui.tab='read';render();toast('حُفظت المادة');
+  },
+  'mat-del':d=>{
+    const n=DB.notes.find(x=>x.id===d.id);if(!n)return;
+    confirmBox('حذف «'+esc(n.title)+'»؟ الأسئلة لا تتأثر.','حذف',()=>{
+      DB.notes=DB.notes.filter(x=>x.id!==n.id);
+      if(mat.read===n.id)mat.read=null;
+      if(mat.edit&&mat.edit.id===n.id)mat.edit=null;
+      touch();if(ui.tab==='read'||ui.tab==='matedit')ui.tab='mat';render(true);toast('حُذفت المادة');
+    },true);
+  },
+  'read-note':d=>{
+    const n=DB.notes.find(x=>x.id===d.id);if(!n)return;
+    closeModal();
+    mat.from=ui.tab==='lib'?{tab:'lib',lvl:lib.lvl,course:lib.course,chapter:lib.chapter,topic:lib.topic}:{tab:'mat'};
+    mat.read=n.id;ui.tab='read';render();window.scrollTo(0,0);
+  },
+  'mat-back':()=>{
+    const f=mat.from;
+    if(f&&f.tab==='lib'){lib.lvl=f.lvl;lib.course=f.course;lib.chapter=f.chapter;lib.topic=f.topic;ui.tab='lib'}
+    else ui.tab='mat';
+    render();
+  },
+  'view-item':d=>{
+    const it=ix().item[d.id];if(!it)return;
+    let body='<div class="qtxt" dir="'+dirOf(it.q)+'" style="font-size:1.1rem;margin-bottom:12px">'+esc(it.q)+'</div>';
+    if(it.type==='mcq')body+=(it.opts||[]).map((o,k)=>'<div class="opt '+(k===it.ans?'ok':'')+'"><span class="L">'+'ABCD'[k]+'</span><span class="t" dir="'+dirOf(o)+'">'+esc(o)+'</span></div>').join('');
+    else body+='<div class="ansbox" dir="auto">'+esc(ansText(it))+'</div>';
+    if(it.exp)body+='<div class="mut" style="margin-top:8px" dir="auto">'+esc(it.exp)+'</div>';
+    openModal('<h2>سؤال</h2><div class="mut" style="margin-bottom:8px">'+TL[it.type]+' · '+topicPath(it)+'</div>'+body+'<button class="btn pri" data-act="edit-item" data-id="'+it.id+'">تعديل السؤال</button>'+(it.topicId?'<button class="btn" data-act="sec" data-kind="topic" data-id="'+it.topicId+'">ادرس هذا الموضوع</button>':'')+'<button class="btn" data-act="mclose">إغلاق</button>');
+  },
+  'go-search':()=>{ui.tab='lib';render();const el=$('#libq');if(el){el.focus();el.select&&el.select()}}
+});
 
 /* ====================== BOOT ====================== */
 async function init(){
@@ -902,6 +1497,18 @@ async function init(){
   ui.course=defaultCourse();
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
   render();autoBackup();
+  try{
+    const pend=DB.exams.filter(e=>!e.done).sort((a,b)=>b.start-a.start)[0];
+    if(pend){
+      if(Date.now()-pend.start>12*36e5){pend.done=true;pend.abandoned=true;scheduleSave()}
+      else{
+        EX={rec:pend,i:Math.max(0,pend.qs.findIndex(e=>e.chosen===null)),phase:'q'};
+        document.body.style.overflow='hidden';
+        if(Date.now()>=pend.deadline)submitExam(true);
+        else{startExTimer();renderExam();toast('أكملت محاكاتك من حيث توقفت')}
+      }
+    }
+  }catch(e){}
 }
 init();
 </script>
